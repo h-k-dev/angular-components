@@ -1,0 +1,66 @@
+@if (viewport.compact()) {
+  <header [attr.inert]="open() ? '' : null">
+    <button
+      #menu
+      acButton
+      variant="ghost"
+      size="icon"
+      aria-label="Open navigation"
+      aria-haspopup="dialog"
+      aria-controls="dev-navigation"
+      [attr.aria-expanded]="open()"
+      (click)="show()"
+    >
+      <mat-icon fontSet="material-symbols-outlined">menu</mat-icon>
+    </button>
+  </header>
+
+  @if (open()) {
+    <div class="scrim" [class.blur]="viewport.gpu()" (click)="close()"></div>
+  }
+}
+
+<!-- A side column on a wide screen; a modal drawer on a narrow one, where it is a dialog that
+     the rest of the page goes inert behind. -->
+<aside
+  #drawer
+  id="dev-navigation"
+  [class.open]="open()"
+  [attr.role]="viewport.compact() ? 'dialog' : null"
+  [attr.aria-modal]="viewport.compact() ? 'true' : null"
+  [attr.aria-label]="viewport.compact() ? 'Navigation' : null"
+  [attr.inert]="hidden() ? '' : null"
+>
+  <div class="reserved"></div>
+
+  <nav aria-label="Components">
+    <ul>
+      @for (page of pages; track page.path) {
+        <li>
+          <a
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            [routerLink]="page.path"
+            (click)="close()"
+          >
+            {{ page.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <footer>
+    <select aria-label="Theme" (change)="theme.choose($any($event.target).value)">
+      @for (preference of preferences; track preference) {
+        <option [value]="preference" [selected]="preference === theme.preference()">
+          {{ preference }}
+        </option>
+      }
+    </select>
+  </footer>
+</aside>
+
+<main [attr.inert]="modal() ? '' : null">
+  <router-outlet />
+</main>

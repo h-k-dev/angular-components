@@ -17,10 +17,14 @@ import { AC_BUTTON_CONFIG, AcButton } from './button';
       <svg id="start"></svg>Text<svg id="end" acButtonIconEnd></svg>
     </button>
     <button acButton id="icon-only"><svg></svg></button>
+    <button acButton id="busy" [showProgress]="busy()" (click)="clicks.update(count)">
+      Save<i progressIndicator></i>
+    </button>
   `,
 })
 class Host {
   readonly clicks = signal(0);
+  readonly busy = signal(false);
   protected readonly count = (clicks: number) => clicks + 1;
 }
 
@@ -85,6 +89,28 @@ describe('AcButton', () => {
     expect(plain.hasAttribute('aria-disabled')).toBe(false);
     expect(plain.hasAttribute('tabindex')).toBe(false);
     expect(plain.hasAttribute('disabled')).toBe(false);
+  });
+
+  it('shows its progress indicator while busy, announced and inert', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const busy: HTMLElement = fixture.nativeElement.querySelector('#busy');
+    expect(busy.hasAttribute('aria-busy')).toBe(false);
+    expect(busy.querySelector('[progressIndicator]')).toBeNull();
+
+    fixture.componentInstance.busy.set(true);
+    fixture.detectChanges();
+    busy.click();
+    expect(busy.getAttribute('aria-busy')).toBe('true');
+    expect(busy.querySelector('.ac-button-progress > [progressIndicator]')).not.toBeNull();
+    expect(busy.hasAttribute('disabled')).toBe(false);
+    expect(fixture.componentInstance.clicks()).toBe(0);
+
+    fixture.componentInstance.busy.set(false);
+    fixture.detectChanges();
+    busy.click();
+    expect(busy.querySelector('[progressIndicator]')).toBeNull();
+    expect(fixture.componentInstance.clicks()).toBe(1);
   });
 
   it('takes defaults from AC_BUTTON_CONFIG without overriding explicit values', () => {

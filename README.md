@@ -84,6 +84,7 @@ an ordinary rounded corner elsewhere.
 | Knob                                                        | Scope        |
 | ----------------------------------------------------------- | ------------ |
 | `--ac-button-radius`, `--ac-button-corner-shape`            | buttons      |
+| `--ac-button-press-offset` (1px; `0` turns the press off)   | buttons      |
 | `--ac-input-radius`, `--ac-input-corner-shape`              | inputs       |
 | `--ac-input-group-radius`, `--ac-input-group-corner-shape`  | input groups |
 | `--ac-sys-corner-shape` (`2`; set `1` for round everywhere) | everything   |
@@ -146,8 +147,24 @@ shares a baseline with the input's text (which CSS cannot trim).
 Accessibility follows Angular Material's button. `disabled` sets the native attribute on a
 `<button>`; on an `<a>` it sets `aria-disabled="true"`, `tabindex="-1"` and swallows clicks.
 `disabledInteractive` keeps a disabled button focusable and hoverable (`aria-disabled` instead of
-`disabled`) so a tooltip can explain it. `aria-label`, `aria-busy` and the rest are plain
-attributes you set yourself.
+`disabled`) so a tooltip can explain it. `aria-label` and the rest are plain attributes you set yourself.
+
+Progress uses the same names as Material's button, so the markup moves between the two
+unchanged. `[showProgress]` swaps the content for the element carrying `progressIndicator`; the
+button keeps its size, sets `aria-busy="true"`, stays focusable and ignores activation, so a
+form cannot be submitted twice. With a signal form:
+
+```html
+<form [formRoot]="form">
+  <button acButton type="submit" [showProgress]="form().submitting()">
+    Save
+    <mat-spinner progressIndicator diameter="16" />
+  </button>
+</form>
+```
+
+A Material spinner takes the button's text colour. Give it the button's icon size as
+`diameter`: 16 by default, 12 in `xs` buttons and inside an input group.
 
 ## Input
 

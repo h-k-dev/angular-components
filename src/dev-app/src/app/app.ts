@@ -1,12 +1,69 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ButtonDemo } from './button/button-demo';
-import { InputGroupDemo } from './input-group/input-group-demo';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
+import { AcButton } from '@h-k-dev/angular-components/button';
+import { Viewport } from './core/layout/viewport';
+import { THEME_PREFERENCES, Theme } from './core/theme/theme';
 
 @Component({
-  imports: [ButtonDemo, InputGroupDemo],
   selector: 'dev-root',
-  template: '<dev-button-demo /><dev-input-group-demo />',
-  styles: ':host { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; }',
+  imports: [AcButton, MatIcon, RouterLink, RouterLinkActive, RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.compact]': 'viewport.compact()',
+    '(document:keydown.escape)': 'close()',
+  },
 })
-export class App {}
+export class App {
+  protected readonly viewport = inject(Viewport);
+  protected readonly theme = inject(Theme);
+
+  protected readonly preferences = THEME_PREFERENCES;
+
+  protected readonly pages = [
+    { path: 'button', label: 'Button' },
+    { path: 'input-group', label: 'Input group' },
+  ];
+
+  /** The drawer, where the navigation is one ({@link Viewport.compact}). */
+  protected readonly open = signal(false);
+  protected readonly hidden = computed(() => this.viewport.compact() && !this.open());
+  /** The drawer is up: everything behind it is inert. */
+  protected readonly modal = computed(() => this.viewport.compact() && this.open());
+
+  readonly #injector = inject(Injector);
+  // Read as the element: on its own, a reference on a component's host is the component.
+  private readonly menu = viewChild('menu', { read: ElementRef<HTMLElement> });
+  private readonly drawer = viewChild.required<ElementRef<HTMLElement>>('drawer');
+
+  /** Opens the drawer and takes focus into it: to the page being shown, else the first link. */
+  protected show() {
+    this.open.set(true);
+    this.#afterRender(() =>
+      this.drawer().nativeElement.querySelector<HTMLElement>('[aria-current="page"], a')?.focus(),
+    );
+  }
+
+  /** Closes the drawer and hands focus back to the button that opened it. */
+  protected close() {
+    if (!this.modal()) return;
+    this.open.set(false);
+    this.#afterRender(() => this.menu()?.nativeElement.focus());
+  }
+
+  #afterRender(read: () => void) {
+    afterNextRender({ read }, { injector: this.#injector });
+  }
+}

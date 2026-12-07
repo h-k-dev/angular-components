@@ -1,7 +1,8 @@
 :host {
   display: grid;
   gap: 1.5rem;
-  width: 24rem;
+  box-sizing: border-box;
+  inline-size: min(27rem, 100%);
   margin: 0 auto;
   padding: 3rem 1.5rem;
 }
@@ -61,4 +62,20 @@ kbd {
 .pill {
   --ac-button-radius: var(--mat-sys-corner-full, 9999px);
   --ac-button-corner-shape: 1;
+}
+
+.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+
+  &.error {
+    color: light-dark(#e7000b, #ff6467);
+    opacity: 1;
+  }
 }

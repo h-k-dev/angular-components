@@ -29,10 +29,16 @@
   white-space: nowrap;
   cursor: pointer;
   outline: none;
-  @include motion.transition(color, background-color, border-color, box-shadow);
+  @include motion.transition(color, background-color, border-color, box-shadow, translate);
 
   &:focus-visible {
     @include focus.ring;
+  }
+
+  // Pressed feedback, as in shadcn: the button sinks by a pixel. A button that opens a popup
+  // stays put, so the surface it anchors does not jump with it.
+  &:active:not(:disabled, [aria-disabled='true'], [aria-busy='true'], [aria-haspopup]) {
+    translate: 0 var(--ac-button-press-offset, 1px);
   }
 
   // State is styled from the attributes that announce it, never from a parallel class, so the
@@ -43,13 +49,31 @@
     cursor: default;
   }
 
+  // Busy: the content keeps its room but gives way to the progress indicator, so the button
+  // does not change size as the work starts and ends.
   &[aria-busy='true'] {
+    position: relative;
     cursor: progress;
+
+    > :not(.ac-button-progress) {
+      visibility: hidden;
+    }
   }
 
   svg {
     pointer-events: none;
   }
+}
+
+.ac-button-progress {
+  // A Material spinner takes the button's text colour instead of the theme's primary.
+  --mat-progress-spinner-active-indicator-color: currentColor;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ac-button-label {
@@ -81,15 +105,20 @@
 }
 
 .ac-button-destructive {
-  background: sys.sys(destructive);
-  color: sys.sys(destructive-foreground);
+  // shadcn's current destructive: a tint of the colour under text in the colour itself. A solid
+  // fill needs a foreground that contrasts with it in both schemes, and washes out where it does
+  // not. The tint is stronger on dark, where 10% disappears into the page.
+  background: light-dark(#{sys.sys-alpha(destructive, 10%)}, #{sys.sys-alpha(destructive, 20%)});
+  color: sys.sys(destructive);
 
   @include _hover {
-    background: sys.sys-alpha(destructive, 90%);
+    background: light-dark(#{sys.sys-alpha(destructive, 20%)}, #{sys.sys-alpha(destructive, 30%)});
   }
 
   &:focus-visible {
-    @include focus.ring(destructive, 20%);
+    border-color: sys.sys-alpha(destructive, 40%);
+    box-shadow: 0 0 0 3px
+      light-dark(#{sys.sys-alpha(destructive, 20%)}, #{sys.sys-alpha(destructive, 40%)});
   }
 }
 
@@ -111,6 +140,12 @@
 .ac-button-outline,
 .ac-button-ghost {
   @include _hover {
+    background: sys.sys(accent);
+    color: sys.sys(accent-foreground);
+  }
+
+  // A trigger keeps its hover look while the popup it controls is open.
+  &[aria-expanded='true'] {
     background: sys.sys(accent);
     color: sys.sys(accent-foreground);
   }

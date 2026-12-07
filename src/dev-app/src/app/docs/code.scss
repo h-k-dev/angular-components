@@ -1,0 +1,103 @@
+@use '../type';
+
+$_line: var(--mat-sys-outline-variant);
+$_on-surface: var(--ac-sys-foreground, var(--mat-sys-on-surface, light-dark(#0a0a0a, #fafafa)));
+$_on-surface-variant: var(
+  --ac-sys-muted-foreground,
+  var(--mat-sys-on-surface-variant, light-dark(#737373, #a1a1a1))
+);
+
+$_code: var(--ac-sys-accent, var(--mat-sys-surface-container-high, light-dark(#f5f5f5, #262626)));
+
+// Unscoped (see the component), so every rule sits under the element's own name.
+// The lower half of the box whose upper half is the preview.
+dev-code {
+  display: block;
+  border: 1px solid $_line;
+  border-block-start: 0;
+  border-end-start-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+  overflow: hidden;
+
+  .dev-code-toggle {
+    @include type.level(label-medium);
+    // A quiet text button in the box's bottom corner at the end edge.
+    display: block;
+    margin-block: 0 0.5rem;
+    margin-inline: auto 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: none;
+    color: $_on-surface-variant;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 150ms;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      color: $_on-surface;
+    }
+  }
+
+  button:focus-visible {
+    outline: 2px solid $_on-surface;
+  }
+
+  // The code lies on the same fill as the code blocks of the other tabs.
+  .dev-code-source {
+    border-block-start: 1px solid $_line;
+    background: $_code;
+
+    p {
+      @include type.level(body-small);
+      margin: 0;
+      padding: 1rem;
+      color: $_on-surface-variant;
+    }
+  }
+
+  // The files of an example that has several: plain text buttons, the shown one in on-surface.
+  .dev-code-files {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem 0.5rem 0;
+
+    button {
+      @include type.level(label-medium);
+      padding: 0.25rem 0.5rem;
+      border: 0;
+      border-radius: 0.375rem;
+      background: none;
+      color: $_on-surface-variant;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 150ms;
+
+      &:hover,
+      &[aria-pressed='true'] {
+        color: $_on-surface;
+      }
+    }
+  }
+
+  .dev-code-scroll {
+    max-block-size: 24rem;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $_line transparent;
+
+    pre {
+      inline-size: max-content;
+      min-inline-size: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 1rem;
+      // Shiki paints its theme's page colour inline; the box keeps the sheet's own.
+      background: none !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+  }
+}

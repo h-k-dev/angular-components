@@ -1,6 +1,11 @@
+// Globals
 import { DOCUMENT, Service, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+
+// CDK
 import { BreakpointObserver } from '@angular/cdk/layout';
+
+// Library
 import { map } from 'rxjs';
 
 /** At this width and below the shell drops its side column: the navigation

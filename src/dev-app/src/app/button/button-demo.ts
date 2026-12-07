@@ -1,10 +1,27 @@
+// Globals
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+// Material
 import { MatIcon } from '@angular/material/icon';
+
+// Angular Components
 import { AcButton, AcButtonSize, AcButtonVariant } from '@h-k-dev/angular-components/button';
+
+// App
+import { Code } from '../docs/code';
 
 @Component({
   selector: 'dev-button-demo',
-  imports: [AcButton, MatIcon],
+  imports: [
+    // Material
+    MatIcon,
+
+    // Angular Components
+    AcButton,
+
+    // App
+    Code,
+  ],
   templateUrl: './button-demo.html',
   styleUrl: '../demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

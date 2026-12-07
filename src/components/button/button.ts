@@ -1,3 +1,4 @@
+// Globals
 import {
   ChangeDetectionStrategy,
   Component,
@@ -26,7 +27,7 @@ export interface AcButtonConfig {
 }
 
 /**
- * Provide this to change button defaults for a subtree. Containers use it too: an input group
+ * Provide this to change button defaults for a subtree. Containers use it too: a form field
  * makes its buttons small, ghost and non-submitting this way.
  */
 export const AC_BUTTON_CONFIG = new InjectionToken<AcButtonConfig>('AC_BUTTON_CONFIG');

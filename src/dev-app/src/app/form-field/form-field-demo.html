@@ -1,0 +1,156 @@
+<section>
+  <h2>Input on its own</h2>
+  <div class="preview">
+    <input acInput placeholder="Email" aria-label="Standalone input" />
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Input on its own" />
+</section>
+
+<section>
+  <h2>Signal form submit</h2>
+  <div class="preview">
+    <dev-subscribe-example />
+  </div>
+  <dev-code [files]="['form-field/subscribe-example.html', 'form-field/subscribe-example.ts']" />
+</section>
+
+<section>
+  <h2>Icon</h2>
+  <div class="preview">
+    <ac-form-field>
+      <svg acPrefix viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+      </svg>
+      <input acInput placeholder="Search..." aria-label="Search" />
+      <span acSuffix>12 results</span>
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Icon" />
+</section>
+
+<section>
+  <h2>Text</h2>
+  <div class="preview">
+    <ac-form-field>
+      <span acPrefix>$</span>
+      <input acInput placeholder="0.00" aria-label="Amount" />
+      <span acSuffix>USD</span>
+    </ac-form-field>
+    <ac-form-field>
+      <span acPrefix>https://</span>
+      <input acInput placeholder="example.com" aria-label="Domain" />
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Text" />
+</section>
+
+<section>
+  <h2>Button</h2>
+  <div class="preview">
+    <ac-form-field>
+      <input acInput placeholder="Type to search..." aria-label="Query" />
+      <button acSuffix acButton variant="secondary">Search</button>
+    </ac-form-field>
+    <ac-form-field>
+      <input acInput placeholder="Search..." aria-label="Search with icon button" />
+      <button acSuffix acButton size="icon-xs" aria-label="Search">
+        <ng-container [ngTemplateOutlet]="search" />
+      </button>
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Button" />
+</section>
+
+<section>
+  <h2>Material Symbols (mat-icon)</h2>
+  <div class="preview">
+    <ac-form-field>
+      <mat-icon acPrefix fontSet="material-symbols-outlined">search</mat-icon>
+      <input acInput placeholder="Search..." aria-label="Search with mat-icon" />
+      <button acSuffix acButton size="icon-xs" aria-label="Clear">
+        <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+      </button>
+    </ac-form-field>
+    <ac-form-field>
+      <span acPrefix class="material-symbols-outlined">credit_card</span>
+      <input acInput placeholder="Card number" aria-label="Card number" />
+      <mat-icon acSuffix fontSet="material-symbols-outlined">check</mat-icon>
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Material Symbols (mat-icon)" />
+</section>
+
+<section>
+  <h2>Kbd</h2>
+  <div class="preview">
+    <ac-form-field>
+      <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+      <input acInput placeholder="Search..." aria-label="Command search" />
+      <kbd acSuffix>Ctrl K</kbd>
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Kbd" />
+</section>
+
+<section>
+  <h2>Block prefix / suffix</h2>
+  <div class="preview">
+    <ac-form-field>
+      <span acPrefix block>Full name</span>
+      <input acInput placeholder="Ada Lovelace" aria-label="Full name" />
+    </ac-form-field>
+    <ac-form-field>
+      <textarea
+        acInput
+        placeholder="What's happening?"
+        aria-label="Post"
+        [maxLength]="maxLength"
+        (input)="post.set($any($event.target).value)"
+      ></textarea>
+      <div acSuffix block>
+        {{ remaining() }} characters left
+        <button acButton variant="default" size="sm" class="push" [disabled]="!post()">Post</button>
+      </div>
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Block prefix / suffix" />
+</section>
+
+<section>
+  <h2>Invalid / disabled</h2>
+  <div class="preview">
+    <ac-form-field>
+      <input acInput value="not-an-email" aria-invalid="true" aria-label="Email" />
+      <span acSuffix>&#64;company.com</span>
+    </ac-form-field>
+    <ac-form-field>
+      <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+      <input acInput placeholder="Disabled" aria-label="Disabled" disabled />
+    </ac-form-field>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Invalid / disabled" />
+</section>
+
+<section [class.themed]="themed()">
+  <h2>Themed with --ac-sys-* knobs</h2>
+  <div class="preview">
+    <label
+      ><input type="checkbox" (change)="themed.set($any($event.target).checked)" /> Apply
+      overrides</label
+    >
+    <div acFormField>
+      <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+      <input acInput placeholder="Attribute selector on a div" aria-label="Themed" />
+      <button acSuffix acButton variant="default">Go</button>
+    </div>
+  </div>
+  <dev-code source="form-field/form-field-demo.html" example="Themed with --ac-sys-* knobs" />
+</section>
+
+<ng-template #search>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+  </svg>
+</ng-template>

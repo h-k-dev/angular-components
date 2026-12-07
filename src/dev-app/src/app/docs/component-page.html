@@ -1,0 +1,28 @@
+<header>
+  <h1>{{ name() }}</h1>
+
+  <!-- Tabs that are routes, as in Angular Material's docs: a tab list of links, one selected. -->
+  <div
+    class="tabs"
+    role="tablist"
+    [attr.aria-label]="name() + ' documentation'"
+    (keydown)="move($event)"
+  >
+    @for (tab of tabs; track tab.path) {
+      <a
+        role="tab"
+        [id]="'dev-tab-' + tab.path"
+        [routerLink]="tab.path"
+        [attr.aria-selected]="tab.path === active()"
+        [attr.tabindex]="tab.path === active() ? 0 : -1"
+        aria-controls="dev-tab-panel"
+      >
+        {{ tab.label }}
+      </a>
+    }
+  </div>
+</header>
+
+<div id="dev-tab-panel" role="tabpanel" [attr.aria-labelledby]="'dev-tab-' + active()">
+  <router-outlet />
+</div>

@@ -35,8 +35,23 @@
 >
   <div class="reserved"></div>
 
-  <nav aria-label="Components">
-    <ul>
+  <nav aria-label="Documentation">
+    <ul aria-label="Guides">
+      @for (page of guides; track page.path) {
+        <li>
+          <a
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            [routerLink]="page.path"
+            (click)="close()"
+          >
+            {{ page.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <ul aria-label="Components">
       @for (page of pages; track page.path) {
         <li>
           <a

@@ -78,6 +78,16 @@
               {
                 "glob": "**/*",
                 "input": "src/dev-app/public"
+              },
+              {
+                "glob": "*/*-demo.html",
+                "input": "src/dev-app/src/app",
+                "output": "source"
+              },
+              {
+                "glob": "*/*-example.{html,ts}",
+                "input": "src/dev-app/src/app",
+                "output": "source"
               }
             ],
             "styles": ["src/dev-app/src/styles.scss"]

@@ -33,6 +33,6 @@
     "./button": "./button/index.ts",
     "./core": "./core/index.ts",
     "./input": "./input/index.ts",
-    "./input-group": "./input-group/index.ts"
+    "./form-field": "./form-field/index.ts"
   }
 }

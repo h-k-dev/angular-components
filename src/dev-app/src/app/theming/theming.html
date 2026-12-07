@@ -1,0 +1,21 @@
+<h1>Theming</h1>
+
+<p>
+  Every value a component uses is a CSS custom property with fallbacks, so nothing has to be set for
+  it to look right. A component's own token, where one exists, wins; then the
+  <code>--ac-sys-*</code> system token; then the Angular Material token of the same meaning, so a
+  Material theme carries over; then a built-in value.
+</p>
+
+<p>
+  The system tokens belong to the app, not to any one component. Set them on <code>:root</code>:
+</p>
+
+<dev-snippet lang="css" [code]="example" />
+
+<p>
+  A system token can still be set on a narrower selector to re-theme a part of the page. What a
+  single component reads on top of these is listed on its Styling tab.
+</p>
+
+<dev-docs-tokens [groups]="groups" />

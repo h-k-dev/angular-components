@@ -47,6 +47,11 @@ nav {
     margin: 0;
     padding: 0;
     list-style: none;
+
+    // Guides, then components: a gap tells the two lists apart.
+    & + ul {
+      margin-block-start: 1rem;
+    }
   }
 
   // Plain links, not buttons: nothing sinks on press. A link rests in on-surface-variant and
@@ -102,6 +107,9 @@ main {
 .scroller {
   block-size: 100%;
   overflow-y: auto;
+  // Room for the scrollbar is kept whether or not there is one, so a short tab and a long tab
+  // centre their content on the same line.
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--mat-sys-outline-variant) transparent;
 }

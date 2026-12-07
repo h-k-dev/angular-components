@@ -1,3 +1,4 @@
+// Globals
 import { ApplicationRef, EnvironmentInjector, Type, createComponent, inject } from '@angular/core';
 
 const loaded = new WeakMap<ApplicationRef, Set<Type<unknown>>>();

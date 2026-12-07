@@ -1,0 +1,53 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Material's type scale, read from its system tokens. The fallbacks are Material 3's own
+// defaults, so the page is set the same whether or not a Material theme is loaded; the family
+// is left to the page.
+$_scale: (
+  headline-small: (
+    400,
+    1.5rem,
+    2rem,
+    0,
+  ),
+  title-medium: (
+    500,
+    1rem,
+    1.5rem,
+    0.009rem,
+  ),
+  title-small: (
+    500,
+    0.875rem,
+    1.25rem,
+    0.006rem,
+  ),
+  body-medium: (
+    400,
+    0.875rem,
+    1.25rem,
+    0.016rem,
+  ),
+  body-small: (
+    400,
+    0.75rem,
+    1rem,
+    0.025rem,
+  ),
+  label-medium: (
+    500,
+    0.75rem,
+    1rem,
+    0.031rem,
+  ),
+);
+
+@mixin level($name) {
+  $fallback: map.get($_scale, $name);
+
+  font-weight: var(--mat-sys-#{$name}-weight, #{list.nth($fallback, 1)});
+  font-size: var(--mat-sys-#{$name}-size, #{list.nth($fallback, 2)});
+  line-height: var(--mat-sys-#{$name}-line-height, #{list.nth($fallback, 3)});
+  letter-spacing: var(--mat-sys-#{$name}-tracking, #{list.nth($fallback, 4)});
+}

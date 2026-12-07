@@ -1,17 +1,31 @@
+// Globals
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+
+// Angular Components
 import { AcButton } from '@h-k-dev/angular-components/button';
 import { AcInput } from '@h-k-dev/angular-components/input';
-import { AcInputGroup, AcInputGroupControl, AcPrefix, AcSuffix } from './input-group';
+
+// Components
+import { AcFormField, AcFormFieldControl, AcPrefix, AcSuffix } from './form-field';
 
 @Component({
-  imports: [AcInputGroup, AcInput, AcButton, AcPrefix, AcSuffix],
+  imports: [
+    // Angular Components
+    AcButton,
+    AcInput,
+
+    // Components
+    AcFormField,
+    AcPrefix,
+    AcSuffix,
+  ],
   template: `
-    <ac-input-group>
+    <ac-form-field>
       <span acPrefix>$</span>
       <input acInput />
       <button acSuffix acButton [block]="block()">Go</button>
-    </ac-input-group>
+    </ac-form-field>
   `,
 })
 class Host {
@@ -19,17 +33,22 @@ class Host {
 }
 
 @Component({
-  imports: [AcInputGroup, AcInputGroupControl, AcPrefix],
+  imports: [
+    // Components
+    AcFormField,
+    AcFormFieldControl,
+    AcPrefix,
+  ],
   template: `
-    <ac-input-group>
+    <ac-form-field>
       <span acPrefix>#</span>
-      <div acInputGroupControl tabindex="0"></div>
-    </ac-input-group>
+      <div acFormFieldControl tabindex="0"></div>
+    </ac-form-field>
   `,
 })
 class CustomControlHost {}
 
-describe('AcInputGroup', () => {
+describe('AcFormField', () => {
   function setup() {
     const fixture = TestBed.createComponent(Host);
     document.body.appendChild(fixture.nativeElement);
@@ -38,7 +57,7 @@ describe('AcInputGroup', () => {
 
     return {
       fixture,
-      group: root.querySelector<HTMLElement>('ac-input-group')!,
+      group: root.querySelector<HTMLElement>('ac-form-field')!,
       input: root.querySelector('input')!,
       prefix: root.querySelector<HTMLElement>('span')!,
       button: root.querySelector('button')!,
@@ -89,6 +108,6 @@ describe('AcInputGroup', () => {
     const root: HTMLElement = fixture.nativeElement;
 
     root.querySelector('span')!.click();
-    expect(document.activeElement).toBe(root.querySelector('[acInputGroupControl]'));
+    expect(document.activeElement).toBe(root.querySelector('[acFormFieldControl]'));
   });
 });

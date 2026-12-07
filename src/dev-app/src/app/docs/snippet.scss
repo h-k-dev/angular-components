@@ -1,0 +1,29 @@
+$_code: var(--ac-sys-accent, var(--mat-sys-surface-container-high, light-dark(#f5f5f5, #262626)));
+
+// Unscoped (see the component), so every rule sits under the element's own name.
+dev-snippet {
+  display: block;
+  margin-block-end: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: $_code;
+
+  pre {
+    margin: 0;
+    padding: 0;
+    // Shiki paints its theme's page colour inline; the block keeps its own fill.
+    background: none !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    // Long lines wrap inside the block; the page never scrolls sideways for a snippet.
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    padding: 0;
+    background: none;
+    font: inherit;
+  }
+}

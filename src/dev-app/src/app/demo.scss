@@ -1,29 +1,49 @@
+@use 'type';
+
 :host {
   display: grid;
   gap: 1.5rem;
-  box-sizing: border-box;
-  inline-size: min(27rem, 100%);
-  margin: 0 auto;
-  padding: 3rem 1.5rem;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.25rem;
 }
 
 section {
   display: grid;
-  gap: 0.75rem;
 }
 
+// A section's sub-header: Material's small title, written as it is typed.
 h2 {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.6;
+  @include type.level(title-small);
+  margin: 0 0 0.75rem;
+}
+
+// Each demo sits centred in an outlined box, as in shadcn's docs.
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-block-size: 12rem;
+  padding: 2.5rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.75rem;
+
+  // The code button and the code sit underneath, inside the same box: no line between.
+  &:has(+ dev-code) {
+    border-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  > * {
+    max-inline-size: 100%;
+  }
+
+  // Fields have no width of their own: give them one to be centred at.
+  > :is(ac-form-field, [acFormField], dev-subscribe-example, input) {
+    box-sizing: border-box;
+    inline-size: min(24rem, 100%);
+  }
 }
 
 kbd {
@@ -51,6 +71,7 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -62,20 +83,4 @@ kbd {
 .pill {
   --ac-button-radius: var(--mat-sys-corner-full, 9999px);
   --ac-button-corner-shape: 1;
-}
-
-.stack {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.note {
-  margin: 0;
-  font-size: 0.8125rem;
-  opacity: 0.7;
-
-  &.error {
-    color: light-dark(#e7000b, #ff6467);
-    opacity: 1;
-  }
 }

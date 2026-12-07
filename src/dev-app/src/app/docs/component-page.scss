@@ -1,0 +1,71 @@
+@use '../type';
+
+$_on-surface: var(--ac-sys-foreground, var(--mat-sys-on-surface, light-dark(#0a0a0a, #fafafa)));
+$_on-surface-variant: var(
+  --ac-sys-muted-foreground,
+  var(--mat-sys-on-surface-variant, light-dark(#737373, #a1a1a1))
+);
+$_selected: var(
+  --ac-sys-accent,
+  var(--mat-sys-surface-container-high, light-dark(#f5f5f5, #262626))
+);
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  // 720px with its padding, on every tab: the column never changes width between them.
+  inline-size: min(45rem, 100%);
+  margin-inline: auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+header {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 2rem;
+}
+
+h1 {
+  @include type.level(headline-small);
+  margin: 0;
+}
+
+// Pills: outlined at rest, filled once selected.
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: 1.75rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 9999px;
+    background: var(--mat-sys-surface);
+    @include type.level(label-medium);
+    color: $_on-surface-variant;
+    text-decoration: none;
+    transition:
+      border-color 150ms,
+      background-color 150ms,
+      color 150ms;
+
+    &:hover {
+      color: $_on-surface;
+    }
+
+    &[aria-selected='true'] {
+      border-color: transparent;
+      background: $_selected;
+      color: $_on-surface;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $_on-surface;
+      outline-offset: 2px;
+    }
+  }
+}

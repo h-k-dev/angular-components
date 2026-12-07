@@ -1,9 +1,15 @@
+// Globals
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+
+// Components
 import { AcInput } from './input';
 
 @Component({
-  imports: [AcInput],
+  imports: [
+    // Components
+    AcInput,
+  ],
   template: `<input acInput /><textarea acInput></textarea>`,
 })
 class Host {}

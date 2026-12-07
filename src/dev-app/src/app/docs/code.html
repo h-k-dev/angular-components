@@ -1,0 +1,28 @@
+<button
+  type="button"
+  class="dev-code-toggle"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="id"
+  (click)="toggle()"
+>
+  {{ open() ? 'Hide code' : 'View code' }}
+</button>
+
+<div class="dev-code-source" [id]="id" [hidden]="!open()">
+  <!-- More than one file: a button each, the shown one pressed. -->
+  @if (tabs().length > 1) {
+    <div class="dev-code-files" role="group" aria-label="File">
+      @for (tab of tabs(); track tab.file) {
+        <button type="button" [attr.aria-pressed]="$index === active()" (click)="show($index)">
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (html()[tabs()[active()].file]; as code) {
+    <div class="dev-code-scroll" [innerHTML]="code"></div>
+  } @else {
+    <p role="status">Loading…</p>
+  }
+</div>

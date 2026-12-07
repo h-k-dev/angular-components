@@ -1,0 +1,32 @@
+<form [formRoot]="subscribe">
+  <ac-form-field>
+    <mat-icon acPrefix fontSet="material-symbols-outlined">mail</mat-icon>
+    <input
+      acInput
+      type="email"
+      placeholder="you@example.com"
+      aria-label="Email"
+      autocomplete="email"
+      [formField]="subscribe.email"
+      [attr.aria-invalid]="subscribe.email().touched() && subscribe.email().invalid()"
+    />
+    <button
+      acSuffix
+      acButton
+      variant="default"
+      type="submit"
+      [showProgress]="subscribe().submitting()"
+    >
+      Subscribe
+      <mat-spinner progressIndicator diameter="12" aria-label="Subscribing" />
+    </button>
+  </ac-form-field>
+
+  @if (subscribe.email().touched() && subscribe.email().errors()[0]; as problem) {
+    <p class="note error" role="alert">{{ problem.message }}</p>
+  } @else if (subscribed()) {
+    <p class="note" role="status">Subscribed {{ subscribed() }}.</p>
+  } @else {
+    <p class="note">Try <code>taken&#64;example.com</code> for a server refusal.</p>
+  }
+</form>

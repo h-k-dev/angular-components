@@ -1,0 +1,121 @@
+@use '../type';
+
+// Prose, code and tables of the documentation tabs.
+
+$_line: var(--mat-sys-outline-variant);
+$_muted: var(
+  --ac-sys-muted-foreground,
+  var(--mat-sys-on-surface-variant, light-dark(#737373, #a1a1a1))
+);
+$_code: var(--ac-sys-accent, var(--mat-sys-surface-container-high, light-dark(#f5f5f5, #262626)));
+
+:host {
+  @include type.level(body-medium);
+  display: block;
+}
+
+h2 {
+  @include type.level(title-medium);
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  @include type.level(title-small);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 2rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  max-inline-size: 42rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.kind,
+.meta {
+  color: $_muted;
+}
+
+.kind {
+  @include type.level(label-medium);
+}
+
+code {
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.25rem;
+  background: $_code;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+pre {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: $_code;
+  // Long lines wrap inside the block; the page never scrolls sideways for a snippet.
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  code {
+    padding: 0;
+    background: none;
+  }
+}
+
+// Properties and custom properties, one under the other: name, purpose, then type or fallback.
+// No columns to line up, so nothing scrolls sideways on a narrow screen.
+h4 {
+  @include type.level(label-medium);
+  margin: 1rem 0 0;
+  color: $_muted;
+}
+
+.entries {
+  margin: 0 0 1rem;
+
+  > div {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid $_line;
+  }
+
+  dt {
+    justify-self: start;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  // A type is plain code on the sheet: no block behind it.
+  pre {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: $_muted;
+  }
+
+  .detail {
+    @include type.level(body-small);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    color: $_muted;
+  }
+}
+
+.type {
+  background: none;
+  padding: 0;
+  color: $_muted;
+}

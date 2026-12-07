@@ -1,0 +1,67 @@
+<h2>API for {{ name() }}</h2>
+
+@for (entry of docs().api; track entry.importPath) {
+  <dev-snippet [code]="statement(entry)" />
+
+  @for (symbol of entry.symbols; track symbol.name) {
+    <section [attr.aria-labelledby]="'dev-api-' + symbol.name">
+      <!-- The heading says it all where it can: the name, then its selector or its kind. -->
+      <h3 [id]="'dev-api-' + symbol.name">
+        {{ symbol.name }}
+        @if (symbol.selector) {
+          <code class="type">{{ symbol.selector }}</code>
+        } @else {
+          <span class="kind">{{ symbol.kind }}</span>
+        }
+      </h3>
+      @if (symbol.description) {
+        <p>{{ symbol.description }}</p>
+      }
+
+      @if (symbol.declaration) {
+        <dev-snippet [code]="symbol.declaration" />
+      }
+
+      @if (symbol.inputs; as inputs) {
+        <ng-container
+          [ngTemplateOutlet]="members"
+          [ngTemplateOutletContext]="{ $implicit: inputs, title: 'Properties' }"
+        />
+      }
+      @if (symbol.methods; as methods) {
+        <ng-container
+          [ngTemplateOutlet]="members"
+          [ngTemplateOutletContext]="{ $implicit: methods, title: 'Methods' }"
+        />
+      }
+      @if (symbol.content; as content) {
+        <ng-container
+          [ngTemplateOutlet]="members"
+          [ngTemplateOutletContext]="{ $implicit: content, title: 'Content' }"
+        />
+      }
+    </section>
+  }
+}
+
+<ng-template #members let-rows let-title="title">
+  <!-- Read top down: the name, its type as code, then a line only where one is needed. -->
+  <h4>{{ title }}</h4>
+  <dl class="entries">
+    @for (row of rows; track row.name) {
+      <div>
+        <dt>
+          <code>{{ row.name }}</code>
+        </dt>
+        @if (row.type) {
+          <dd>
+            <pre><code>{{ row.type }}</code></pre>
+          </dd>
+        }
+        @if (row.description) {
+          <dd>{{ row.description }}</dd>
+        }
+      </div>
+    }
+  </dl>
+</ng-template>

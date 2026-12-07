@@ -1,36 +1,42 @@
-import { NgTemplateOutlet } from '@angular/common';
+// Globals
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+
+// Forms
 import { FormField, FormRoot, email, form, required } from '@angular/forms/signals';
+
+// Material
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { AcButton } from '@h-k-dev/angular-components/button';
-import { AcInput } from '@h-k-dev/angular-components/input';
-import { AcInputGroup, AcPrefix, AcSuffix } from '@h-k-dev/angular-components/input-group';
 
+// Angular Components
+import { AcButton } from '@h-k-dev/angular-components/button';
+import { AcFormField, AcPrefix, AcSuffix } from '@h-k-dev/angular-components/form-field';
+import { AcInput } from '@h-k-dev/angular-components/input';
+
+/** A signal form submitted from inside a form field, its button busy while it is sent. */
 @Component({
-  selector: 'dev-input-group-demo',
+  selector: 'dev-subscribe-example',
   imports: [
+    // Forms
     FormField,
     FormRoot,
+
+    // Material
     MatIcon,
     MatProgressSpinner,
-    NgTemplateOutlet,
-    AcInputGroup,
-    AcInput,
+
+    // Angular Components
     AcButton,
+    AcFormField,
+    AcInput,
     AcPrefix,
     AcSuffix,
   ],
-  templateUrl: './input-group-demo.html',
-  styleUrl: '../demo.scss',
+  templateUrl: './subscribe-example.html',
+  styleUrl: './subscribe-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InputGroupDemo {
-  protected readonly maxLength = 280;
-  protected readonly post = signal('');
-  protected readonly remaining = computed(() => this.maxLength - this.post().length);
-  protected readonly themed = signal(false);
-
+export class SubscribeExample {
   /** The address the last submission was accepted for. */
   protected readonly subscribed = signal('');
 

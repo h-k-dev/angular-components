@@ -1,9 +1,15 @@
+// Globals
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+
+// Components
 import { AC_BUTTON_CONFIG, AcButton } from './button';
 
 @Component({
-  imports: [AcButton],
+  imports: [
+    // Components
+    AcButton,
+  ],
   template: `
     <button acButton id="plain">Plain</button>
     <button acButton id="custom" variant="outline" size="sm" type="submit">Custom</button>

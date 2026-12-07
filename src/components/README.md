@@ -11,15 +11,15 @@ npm install @h-k-dev/angular-components
 ```ts
 import { AcButton } from '@h-k-dev/angular-components/button';
 import { AcInput } from '@h-k-dev/angular-components/input';
-import { AcInputGroup, AcPrefix, AcSuffix } from '@h-k-dev/angular-components/input-group';
+import { AcFormField, AcPrefix, AcSuffix } from '@h-k-dev/angular-components/form-field';
 ```
 
 ```html
-<ac-input-group>
+<ac-form-field>
   <span acPrefix>$</span>
   <input acInput placeholder="0.00" />
   <button acSuffix acButton>Pay</button>
-</ac-input-group>
+</ac-form-field>
 ```
 
 Documentation and source: https://github.com/h-k-dev/angular-components

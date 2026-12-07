@@ -1,0 +1,16 @@
+<h2>How to style {{ name() }}</h2>
+
+<p>
+  These are the custom properties {{ name() }} reads on its own. Each wins over the system token it
+  stands in for; set one on <code>:root</code> for the whole app, or on any selector to scope it:
+</p>
+
+<dev-snippet lang="css" [code]="docs().styling.example" />
+
+<p>
+  Colours, spacing, corners and motion come from the <code>--ac-sys-*</code> system tokens, which
+  every component shares. They are set once for the app and listed under
+  <a routerLink="/theming">Theming</a>.
+</p>
+
+<dev-docs-tokens [groups]="docs().styling.groups" />

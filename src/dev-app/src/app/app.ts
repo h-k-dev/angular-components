@@ -1,3 +1,4 @@
+// Globals
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,15 +11,37 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+// Material
 import { MatIcon } from '@angular/material/icon';
+
+// Angular Components
 import { AcButton } from '@h-k-dev/angular-components/button';
-import { Backdrop } from './backdrop/backdrop';
+
+// Core
 import { Viewport } from './core/layout/viewport';
 import { THEME_PREFERENCES, Theme } from './core/theme/theme';
 
+// App
+import { Backdrop } from './backdrop/backdrop';
+
 @Component({
   selector: 'dev-root',
-  imports: [AcButton, Backdrop, MatIcon, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [
+    // Globals
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+
+    // Material
+    MatIcon,
+
+    // Angular Components
+    AcButton,
+
+    // App
+    Backdrop,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,8 +58,11 @@ export class App {
 
   protected readonly pages = [
     { path: 'button', label: 'Button' },
-    { path: 'input-group', label: 'Input group' },
+    { path: 'form-field', label: 'Form field' },
   ];
+
+  /** What belongs to the whole app rather than to one component. */
+  protected readonly guides = [{ path: 'theming', label: 'Theming' }];
 
   /** The drawer, where the navigation is one ({@link Viewport.compact}). */
   protected readonly open = signal(false);

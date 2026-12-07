@@ -8,6 +8,8 @@
     "test": "ng test components",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "imports": "node tools/import-blocks.mjs && prettier --write src",
+    "imports:check": "node tools/import-blocks.mjs --check",
     "test:ci": "ng test components --watch=false"
   },
   "private": true,
@@ -32,6 +34,7 @@
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "semantic-release": "^25.0.9",
+    "shiki": "^4.6.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }

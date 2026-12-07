@@ -17,7 +17,7 @@ $_scale-per-step: $_phi - 1;
 ///   1. `--ac-<component>-radius` / `--ac-<component>-corner-shape`: the consumer's knob.
 ///      Whatever it is set to wins and is used as is, never scaled, e.g.
 ///      `var(--mat-sys-corner-full)` for a pill.
-///   2. `--_ac-<component>-radius`: private, for a container adjusting a child (an input group
+///   2. `--_ac-<component>-radius`: private, for a container adjusting a child (a form field
 ///      tightening its buttons). Never set this from application code.
 ///   3. The system chain for `$radius`, and `--ac-sys-corner-shape`.
 @mixin corner($component, $radius: radius-md) {

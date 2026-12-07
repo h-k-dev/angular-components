@@ -1,3 +1,4 @@
+// Globals
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +7,8 @@ import {
   ViewEncapsulation,
   inject,
 } from '@angular/core';
+
+// Angular Components
 import { loadStyles } from '@h-k-dev/angular-components/core';
 
 /** Carries the input stylesheet; see `loadStyles`. */
@@ -17,7 +20,7 @@ import { loadStyles } from '@h-k-dev/angular-components/core';
 })
 class AcInputStyles {}
 
-/** A text field. Works on its own or as the control of an `ac-input-group`. */
+/** A text field. Works on its own or as the control of an `ac-form-field`. */
 @Directive({
   selector: 'input[acInput], textarea[acInput]',
   host: { class: 'ac-input' },

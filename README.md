@@ -13,7 +13,7 @@ src/
       style/             shared Sass mixins (focus ring, icon sizing)
     button/              one folder = one entry point (@h-k-dev/angular-components/button)
     input/
-    input-group/
+    form-field/
   dev-app/               demo app, compiles the components straight from source
 ```
 
@@ -26,7 +26,7 @@ Each component is its own entry point, listed under `exports` in
   the component is used. A directive that needs CSS (`acInput`) keeps it in a template-less
   component and attaches it with `loadStyles()` from `core`.
 - A component never re-declares another one's styles. Containers adjust their children with
-  rules scoped under the container class, and change behaviour through DI (an input group
+  rules scoped under the container class, and change behaviour through DI (a form field
   provides `AC_BUTTON_CONFIG` so the buttons inside default to ghost / xs / `type="button"`).
 - Shared styling lives in Sass mixins and functions under `core/`. They emit nothing by
   themselves, so sharing never duplicates CSS.
@@ -65,7 +65,7 @@ length or duration.
 
 ### Corners
 
-Buttons, inputs and input groups use a squircle where the browser supports `corner-shape`, and
+Buttons, inputs and form fields use a squircle where the browser supports `corner-shape`, and
 an ordinary rounded corner elsewhere.
 
 - The shape is a superellipse exponent: `2` is a squircle (the default), `1` is round.
@@ -81,13 +81,13 @@ an ordinary rounded corner elsewhere.
 }
 ```
 
-| Knob                                                        | Scope        |
-| ----------------------------------------------------------- | ------------ |
-| `--ac-button-radius`, `--ac-button-corner-shape`            | buttons      |
-| `--ac-button-press-offset` (1px; `0` turns the press off)   | buttons      |
-| `--ac-input-radius`, `--ac-input-corner-shape`              | inputs       |
-| `--ac-input-group-radius`, `--ac-input-group-corner-shape`  | input groups |
-| `--ac-sys-corner-shape` (`2`; set `1` for round everywhere) | everything   |
+| Knob                                                        | Scope       |
+| ----------------------------------------------------------- | ----------- |
+| `--ac-button-radius`, `--ac-button-corner-shape`            | buttons     |
+| `--ac-button-press-offset` (1px; `0` turns the press off)   | buttons     |
+| `--ac-input-radius`, `--ac-input-corner-shape`              | inputs      |
+| `--ac-form-field-radius`, `--ac-form-field-corner-shape`    | form fields |
+| `--ac-sys-corner-shape` (`2`; set `1` for round everywhere) | everything  |
 
 ### Direction
 
@@ -141,7 +141,7 @@ Provide `AC_BUTTON_CONFIG` to change the defaults for a subtree.
 The label's text box is trimmed to the letters (`text-box: trim-both cap alphabetic`), so it is
 optically centred in any font. Icons from the common sets are recognised and placed before the
 label; add `acButtonIconEnd` to an icon that belongs after it, and `acButtonIcon` to an icon
-element the button does not recognise. Inside an input group the label is not trimmed, so it
+element the button does not recognise. Inside a form field the label is not trimmed, so it
 shares a baseline with the input's text (which CSS cannot trim).
 
 Accessibility follows Angular Material's button. `disabled` sets the native attribute on a
@@ -164,7 +164,7 @@ form cannot be submitted twice. With a signal form:
 ```
 
 A Material spinner takes the button's text colour. Give it the button's icon size as
-`diameter`: 16 by default, 12 in `xs` buttons and inside an input group.
+`diameter`: 16 by default, 12 in `xs` buttons and inside a form field.
 
 ## Input
 
@@ -172,22 +172,22 @@ A Material spinner takes the button's text colour. Give it the button's icon siz
 <input acInput placeholder="Email" /> <textarea acInput></textarea>
 ```
 
-## Input group
+## Form field
 
 ```html
-<ac-input-group>
+<ac-form-field>
   <span acPrefix>$</span>
   <input acInput placeholder="0.00" />
   <button acSuffix acButton>Pay</button>
-</ac-input-group>
+</ac-form-field>
 ```
 
-- The control is an `acInput`; use `acInputGroupControl` on a custom control instead.
+- The control is an `acInput`; use `acFormFieldControl` on a custom control instead.
 - Buttons are plain `acButton`s; inside a group they default to ghost / xs.
 - `acPrefix` / `acSuffix` go directly on whatever sits before or after the control (text, an
   icon, a button, or a wrapper holding several things). No wrapper element is needed.
 - Add `block` (`<div acSuffix block>`) for a full-width row above or below the control.
-- `ac-input-group` also works as an attribute (`<div acInputGroup>`).
+- `ac-form-field` also works as an attribute (`<div acFormField>`).
 
 ### Icons
 
@@ -201,6 +201,6 @@ Any icon set works as a prefix, suffix or button content, with no adapter:
 ```
 
 SVG icons are sized with `width`/`height` at zero specificity (your own class wins); font icons
-such as `mat-icon` are sized with `font-size`. Both follow `--ac-input-group-icon-size` (1rem)
+such as `mat-icon` are sized with `font-size`. Both follow `--ac-form-field-icon-size` (1rem)
 and, inside small buttons, `--ac-button-icon-size`. The library has no
 dependency on `@angular/material`.

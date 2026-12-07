@@ -1,3 +1,4 @@
+// Globals
 import { DOCUMENT, Service, effect, inject, signal } from '@angular/core';
 
 export type ThemePreference = 'system' | 'light' | 'dark';

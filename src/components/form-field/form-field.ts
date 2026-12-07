@@ -1,3 +1,4 @@
+// Globals
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,6 +10,8 @@ import {
   inject,
   input,
 } from '@angular/core';
+
+// Angular Components
 import { AC_BUTTON_CONFIG, AcButtonConfig } from '@h-k-dev/angular-components/button';
 import { AcInput } from '@h-k-dev/angular-components/input';
 
@@ -23,10 +26,10 @@ const BUTTON_CONFIG: AcButtonConfig = { variant: 'ghost', size: 'xs', type: 'but
  * `acInput`. The element must be focusable.
  */
 @Directive({
-  selector: '[acInputGroupControl]',
-  host: { class: 'ac-input-group-control' },
+  selector: '[acFormFieldControl]',
+  host: { class: 'ac-form-field-control' },
 })
-export class AcInputGroupControl {
+export class AcFormFieldControl {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   focus(options?: FocusOptions) {
@@ -39,21 +42,21 @@ export class AcInputGroupControl {
  * before or after it with `acPrefix` / `acSuffix`.
  */
 @Component({
-  selector: 'ac-input-group, [acInputGroup]',
+  selector: 'ac-form-field, [acFormField]',
   template: '<ng-content />',
-  styleUrl: './input-group.scss',
+  styleUrl: './form-field.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: AC_BUTTON_CONFIG, useValue: BUTTON_CONFIG }],
   host: {
-    class: 'ac-input-group',
+    class: 'ac-form-field',
     role: 'group',
     '(click)': 'focusControl($event)',
   },
 })
-export class AcInputGroup {
+export class AcFormField {
   private readonly input = contentChild(AcInput);
-  private readonly customControl = contentChild(AcInputGroupControl);
+  private readonly customControl = contentChild(AcFormFieldControl);
 
   /** Clicking the group's dead space (padding, icons, text) behaves like clicking the control. */
   protected focusControl(event: MouseEvent) {

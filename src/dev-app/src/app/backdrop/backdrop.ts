@@ -1,3 +1,4 @@
+// Globals
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /** The page's line art, over its gradient: what gives the flat background some depth. */

@@ -1,0 +1,22 @@
+@for (group of groups(); track group.title) {
+  <section [attr.aria-labelledby]="'dev-tokens-' + $index">
+    <h3 [id]="'dev-tokens-' + $index">{{ group.title }}</h3>
+    <p>{{ group.description }}</p>
+
+    <!-- Read top down: the name, what it is for, then what it falls back to. -->
+    <dl class="entries">
+      @for (token of group.tokens; track token.name) {
+        <div>
+          <dt>
+            <code>{{ token.name }}</code>
+          </dt>
+          <dd>{{ token.description }}</dd>
+          <dd class="detail">
+            <span>Falls back to</span>
+            <code class="type">{{ token.fallback }}</code>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+}

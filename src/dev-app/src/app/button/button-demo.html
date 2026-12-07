@@ -1,0 +1,63 @@
+<h1>Button</h1>
+
+<section>
+  <h2>Variants</h2>
+  <div class="row">
+    @for (variant of variants; track variant) {
+      <button acButton [variant]="variant">{{ variant }}</button>
+    }
+  </div>
+</section>
+
+<section>
+  <h2>Sizes</h2>
+  <div class="row">
+    @for (size of sizes; track size) {
+      <button acButton variant="outline" [size]="size">{{ size }}</button>
+    }
+  </div>
+  <div class="row">
+    @for (size of iconSizes; track size) {
+      <button acButton variant="outline" [size]="size" [attr.aria-label]="size">
+        <mat-icon fontSet="material-symbols-outlined">add</mat-icon>
+      </button>
+    }
+  </div>
+</section>
+
+<section>
+  <h2>With icon</h2>
+  <div class="row">
+    <button acButton>
+      <mat-icon fontSet="material-symbols-outlined">mail</mat-icon>
+      Login with email
+    </button>
+    <button acButton variant="secondary" size="sm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+      </svg>
+      New
+    </button>
+  </div>
+</section>
+
+<section>
+  <h2>Link and disabled</h2>
+  <div class="row">
+    <a acButton variant="outline" href="#">Anchor</a>
+    <button acButton disabled>Disabled</button>
+    <button acButton disabled disabledInteractive title="Still focusable and hoverable">
+      Disabled interactive
+    </button>
+    <a acButton variant="outline" href="#" disabled>Disabled anchor</a>
+  </div>
+</section>
+
+<section>
+  <h2>Corner knobs</h2>
+  <div class="row">
+    <button acButton size="lg">Squircle (default)</button>
+    <button acButton size="lg" class="round">Round</button>
+    <button acButton size="lg" class="pill">Pill</button>
+  </div>
+</section>

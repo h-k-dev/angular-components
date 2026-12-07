@@ -1,0 +1,123 @@
+<h1>Input Group</h1>
+
+<section>
+  <h2>Input on its own</h2>
+  <input acInput placeholder="Email" aria-label="Standalone input" />
+</section>
+
+<section>
+  <h2>Icon</h2>
+  <ac-input-group>
+    <svg acPrefix viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+    </svg>
+    <input acInput placeholder="Search..." aria-label="Search" />
+    <span acSuffix>12 results</span>
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Text</h2>
+  <ac-input-group>
+    <span acPrefix>$</span>
+    <input acInput placeholder="0.00" aria-label="Amount" />
+    <span acSuffix>USD</span>
+  </ac-input-group>
+  <ac-input-group>
+    <span acPrefix>https://</span>
+    <input acInput placeholder="example.com" aria-label="Domain" />
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Button</h2>
+  <ac-input-group>
+    <input acInput placeholder="Type to search..." aria-label="Query" />
+    <button acSuffix acButton variant="secondary">Search</button>
+  </ac-input-group>
+  <ac-input-group>
+    <input acInput placeholder="Search..." aria-label="Search with icon button" />
+    <button acSuffix acButton size="icon-xs" aria-label="Search">
+      <ng-container [ngTemplateOutlet]="search" />
+    </button>
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Material Symbols (mat-icon)</h2>
+  <ac-input-group>
+    <mat-icon acPrefix fontSet="material-symbols-outlined">search</mat-icon>
+    <input acInput placeholder="Search..." aria-label="Search with mat-icon" />
+    <button acSuffix acButton size="icon-xs" aria-label="Clear">
+      <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+    </button>
+  </ac-input-group>
+  <ac-input-group>
+    <span acPrefix class="material-symbols-outlined">credit_card</span>
+    <input acInput placeholder="Card number" aria-label="Card number" />
+    <mat-icon acSuffix fontSet="material-symbols-outlined">check</mat-icon>
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Kbd</h2>
+  <ac-input-group>
+    <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+    <input acInput placeholder="Search..." aria-label="Command search" />
+    <kbd acSuffix>Ctrl K</kbd>
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Block prefix / suffix</h2>
+  <ac-input-group>
+    <span acPrefix block>Full name</span>
+    <input acInput placeholder="Ada Lovelace" aria-label="Full name" />
+  </ac-input-group>
+  <ac-input-group>
+    <textarea
+      acInput
+      placeholder="What's happening?"
+      aria-label="Post"
+      [maxLength]="maxLength"
+      (input)="post.set($any($event.target).value)"
+    ></textarea>
+    <div acSuffix block>
+      {{ remaining() }} characters left
+      <button acButton variant="default" size="sm" class="push" [disabled]="!post()">Post</button>
+    </div>
+  </ac-input-group>
+</section>
+
+<section>
+  <h2>Invalid / disabled</h2>
+  <ac-input-group>
+    <input acInput value="not-an-email" aria-invalid="true" aria-label="Email" />
+    <span acSuffix>&#64;company.com</span>
+  </ac-input-group>
+  <ac-input-group>
+    <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+    <input acInput placeholder="Disabled" aria-label="Disabled" disabled />
+  </ac-input-group>
+</section>
+
+<section [class.themed]="themed()">
+  <h2>Themed with --ac-sys-* knobs</h2>
+  <label
+    ><input type="checkbox" (change)="themed.set($any($event.target).checked)" /> Apply
+    overrides</label
+  >
+  <div acInputGroup>
+    <span acPrefix><ng-container [ngTemplateOutlet]="search" /></span>
+    <input acInput placeholder="Attribute selector on a div" aria-label="Themed" />
+    <button acSuffix acButton variant="default">Go</button>
+  </div>
+</section>
+
+<ng-template #search>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+  </svg>
+</ng-template>

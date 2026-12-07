@@ -1,0 +1,31 @@
+// Icon sizing that does not care which icon set is in use.
+//
+// - SVG sets (Lucide, Tabler, Heroicons, Phosphor, Radix, hand-written `<svg>`) are sized through
+//   `width`/`height`. The rule has zero specificity, so a consumer class or rule always wins.
+// - Font and wrapper icons (`<mat-icon>`, Material Symbols / Material Icons classes, `<ng-icon>`)
+//   are sized through `font-size`. Those ship their own class-level size, so this rule is
+//   deliberately one class stronger; override it with the size knob instead.
+
+$_font-icons: '.mat-icon, .material-icons, [class*="material-symbols"], ng-icon';
+
+/// Sizes icons in the current selector: the element itself if it is an icon, or any icon inside.
+@mixin slot($size) {
+  $host: ':is(#{&})';
+
+  @at-root {
+    :where(#{$host}:is(svg), #{$host} svg) {
+      inline-size: $size;
+      block-size: $size;
+      flex-shrink: 0;
+    }
+
+    #{$host}:is(#{$_font-icons}),
+    #{$host} :is(#{$_font-icons}) {
+      inline-size: $size;
+      block-size: $size;
+      flex-shrink: 0;
+      font-size: $size;
+      line-height: 1;
+    }
+  }
+}

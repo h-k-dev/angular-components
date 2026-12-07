@@ -1,0 +1,39 @@
+@use '../tokens/sys';
+
+// A squircle cuts less of the corner than a circle of the same radius, so without help it reads
+// as tighter. The default radius therefore grows with the superellipse exponent, reaching the
+// golden ratio at a squircle: 1 + (2 - 1) * (phi - 1) = phi.
+$_phi: 1.618034;
+$_scale-per-step: $_phi - 1;
+
+/// The house corner: a squircle where the browser supports `corner-shape`, and an ordinary
+/// rounded corner everywhere else, with no extra code path.
+///
+/// The shape is a superellipse exponent: `2` is a squircle, `1` is round. Keeping it a number
+/// lets the default radius follow the shape: it is scaled up for a squircle (by the golden ratio) and left
+/// alone when the shape is set back to round.
+///
+/// Lookup order, strongest first:
+///   1. `--ac-<component>-radius` / `--ac-<component>-corner-shape`: the consumer's knob.
+///      Whatever it is set to wins and is used as is, never scaled, e.g.
+///      `var(--mat-sys-corner-full)` for a pill.
+///   2. `--_ac-<component>-radius`: private, for a container adjusting a child (an input group
+///      tightening its buttons). Never set this from application code.
+///   3. The system chain for `$radius`, and `--ac-sys-corner-shape`.
+@mixin corner($component, $radius: radius-md) {
+  $knob: --ac-#{$component}-radius;
+  $default: var(--_ac-#{$component}-radius, #{sys.sys($radius)});
+  $shape: var(--ac-#{$component}-corner-shape, #{sys.sys(corner-shape)});
+
+  border-radius: var(#{$knob}, #{$default});
+
+  @supports (corner-shape: squircle) {
+    border-radius: var(#{$knob}, #{scaled($default, $shape)});
+    corner-shape: superellipse(#{$shape});
+  }
+}
+
+/// `$radius` enlarged to suit a superellipse of exponent `$shape`; unchanged for round (1).
+@function scaled($radius, $shape: sys.sys(corner-shape)) {
+  @return #{'calc(#{$radius} * clamp(1, 1 + (#{$shape} - 1) * #{$_scale-per-step}, 2))'};
+}

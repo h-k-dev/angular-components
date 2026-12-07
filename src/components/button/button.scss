@@ -1,0 +1,173 @@
+@use '../core/tokens/sys';
+@use '../core/style/focus';
+@use '../core/style/motion';
+@use '../core/style/shape';
+@use '../core/style/text';
+@use '../core/style/icon';
+
+.ac-button {
+  // Containers restyle the icon through the private property; consumers use the public knob.
+  --_ac-button-icon-size: #{sys.space(4)};
+
+  @include icon.slot(var(--ac-button-icon-size, var(--_ac-button-icon-size)));
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: sys.space(2);
+  margin: 0;
+  border: 1px solid transparent;
+  @include shape.corner(button);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: sys.sys(text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  @include motion.transition(color, background-color, border-color, box-shadow);
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  // State is styled from the attributes that announce it, never from a parallel class, so the
+  // look cannot drift from what assistive technology is told.
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  svg {
+    pointer-events: none;
+  }
+}
+
+.ac-button-label {
+  @include text.trim;
+
+  // Icon-only buttons have no label; an empty box would still take a gap.
+  &:empty {
+    display: none;
+  }
+}
+
+// Variants
+
+// Hover feedback only for a button that can be activated. An `aria-disabled` button may still
+// receive the pointer (that is the point of `disabledInteractive`), but must not look live.
+@mixin _hover {
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    @content;
+  }
+}
+
+.ac-button-default {
+  background: sys.sys(primary);
+  color: sys.sys(primary-foreground);
+
+  @include _hover {
+    background: sys.sys-alpha(primary, 90%);
+  }
+}
+
+.ac-button-destructive {
+  background: sys.sys(destructive);
+  color: sys.sys(destructive-foreground);
+
+  @include _hover {
+    background: sys.sys-alpha(destructive, 90%);
+  }
+
+  &:focus-visible {
+    @include focus.ring(destructive, 20%);
+  }
+}
+
+.ac-button-outline {
+  border-color: sys.sys(input);
+  background: sys.sys(background);
+  box-shadow: sys.sys(shadow-xs);
+}
+
+.ac-button-secondary {
+  background: sys.sys(secondary);
+  color: sys.sys(secondary-foreground);
+
+  @include _hover {
+    background: sys.sys-alpha(secondary, 80%);
+  }
+}
+
+.ac-button-outline,
+.ac-button-ghost {
+  @include _hover {
+    background: sys.sys(accent);
+    color: sys.sys(accent-foreground);
+  }
+}
+
+.ac-button-link {
+  color: sys.sys(primary);
+  text-underline-offset: 4px;
+
+  @include _hover {
+    text-decoration: underline;
+  }
+}
+
+// Sizes. A leading or trailing icon tightens the inline padding, as in shadcn.
+
+$_icons: '> :is(svg, .mat-icon, .material-icons, [class*="material-symbols"], ng-icon)';
+
+@mixin _size($height, $padding, $padding-with-icon) {
+  block-size: $height;
+  padding: 0 $padding;
+
+  &:has(#{$_icons}) {
+    padding-inline: $padding-with-icon;
+  }
+}
+
+// xs 24px, sm 28px, default 32px, lg 36px at the default spacing.
+
+.ac-button-size-xs {
+  @include _size(sys.space(6), sys.space(2), sys.space(1.5));
+  gap: sys.space(1);
+  font-size: 0.75rem;
+}
+
+.ac-button-size-sm {
+  @include _size(sys.space(7), sys.space(2.5), sys.space(2));
+  gap: sys.space(1.5);
+}
+
+.ac-button-size-default {
+  @include _size(sys.space(8), sys.space(3), sys.space(2.5));
+}
+
+.ac-button-size-lg {
+  @include _size(sys.space(9), sys.space(4), sys.space(3));
+}
+
+@each $size, $height in (icon-xs: 6, icon-sm: 7, icon: 8, icon-lg: 9) {
+  .ac-button-size-#{$size} {
+    inline-size: sys.space($height);
+    block-size: sys.space($height);
+    padding: 0;
+  }
+}
+
+.ac-button-size-xs,
+.ac-button-size-icon-xs {
+  --_ac-button-icon-size: #{sys.space(3)};
+}

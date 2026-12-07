@@ -1,0 +1,145 @@
+@use 'sass:map';
+
+// System tokens.
+//
+// Every themable value in the library is read through this module, and every read carries its
+// own fallback, so nothing has to be declared globally for a component to work:
+//
+//   var(--ac-sys-<name>, var(--mat-sys-<mat-name>, <fallback>))
+//
+// A component therefore works with no theme at all, picks up an Angular Material theme when one
+// is present, and can be overridden with `--ac-sys-*` on `:root` or on any subtree.
+//
+// Base tokens (the Tailwind / shadcn model): a handful of numbers the rest is computed from.
+// Changing one of them rescales the whole library.
+//
+//   --ac-sys-spacing   0.25rem                       every size, padding and gap: `space(n)`
+//   --ac-sys-radius    0.625rem                      radius-sm / md / lg / xl are offsets of it
+//   --ac-sys-corner-shape  2                         superellipse exponent: 2 squircle, 1 round
+//   --ac-sys-duration  150ms                         every transition
+//   --ac-sys-easing    cubic-bezier(0.4, 0, 0.2, 1)  every transition
+//
+// Token names follow shadcn's vocabulary; `mat` is the closest Material system token, or `null`
+// where Material has no equivalent. Colour fallbacks are shadcn's neutral theme and react to
+// `color-scheme` through `light-dark()`.
+
+$_spacing: var(--ac-sys-spacing, 0.25rem);
+$_radius: var(--ac-sys-radius, 0.625rem);
+
+$_tokens: (
+  background: (
+    mat: surface,
+    fallback: light-dark(#fff, #0a0a0a),
+  ),
+  foreground: (
+    mat: on-surface,
+    fallback: light-dark(#0a0a0a, #fafafa),
+  ),
+  muted-foreground: (
+    mat: on-surface-variant,
+    fallback: light-dark(#737373, #a1a1a1),
+  ),
+  primary: (
+    mat: primary,
+    fallback: light-dark(#171717, #e5e5e5),
+  ),
+  primary-foreground: (
+    mat: on-primary,
+    fallback: light-dark(#fafafa, #171717),
+  ),
+  secondary: (
+    mat: secondary-container,
+    fallback: light-dark(#f5f5f5, #262626),
+  ),
+  secondary-foreground: (
+    mat: on-secondary-container,
+    fallback: light-dark(#171717, #fafafa),
+  ),
+  accent: (
+    mat: surface-container-high,
+    fallback: light-dark(#f5f5f5, #262626),
+  ),
+  accent-foreground: (
+    mat: on-surface,
+    fallback: light-dark(#171717, #fafafa),
+  ),
+  destructive: (
+    mat: error,
+    fallback: light-dark(#e7000b, #ff6467),
+  ),
+  destructive-foreground: (
+    mat: on-error,
+    fallback: #fff,
+  ),
+  input: (
+    mat: outline,
+    fallback: light-dark(#e5e5e5, rgb(255 255 255 / 15%)),
+  ),
+  ring: (
+    mat: primary,
+    fallback: light-dark(#a1a1a1, #737373),
+  ),
+  radius-sm: (
+    mat: corner-extra-small,
+    fallback: calc(#{$_radius} - 4px),
+  ),
+  radius-md: (
+    mat: corner-small,
+    fallback: calc(#{$_radius} - 2px),
+  ),
+  radius-lg: (
+    mat: corner-medium,
+    fallback: $_radius,
+  ),
+  radius-xl: (
+    mat: corner-large,
+    fallback: calc(#{$_radius} + 4px),
+  ),
+  corner-shape: (
+    mat: null,
+    fallback: 2,
+  ),
+  duration: (
+    mat: null,
+    fallback: 150ms,
+  ),
+  easing: (
+    mat: null,
+    fallback: cubic-bezier(0.4, 0, 0.2, 1),
+  ),
+  text-sm: (
+    mat: body-medium-size,
+    fallback: 0.875rem,
+  ),
+  shadow-xs: (
+    mat: level1,
+    fallback: 0 1px 2px 0 rgb(0 0 0 / 5%),
+  ),
+);
+
+/// `$n` steps of the spacing scale: `space(3)` is 0.75rem at the default 0.25rem base.
+@function space($n) {
+  @return calc(#{$_spacing} * #{$n});
+}
+
+/// Returns the `var()` chain for a system token.
+@function sys($name) {
+  @if not map.has-key($_tokens, $name) {
+    @error 'Unknown system token "#{$name}". Known tokens: #{map.keys($_tokens)}';
+  }
+
+  $token: map.get($_tokens, $name);
+  $mat: map.get($token, mat);
+  $fallback: map.get($token, fallback);
+
+  @if not $mat {
+    @return var(--ac-sys-#{$name}, #{$fallback});
+  }
+
+  @return var(--ac-sys-#{$name}, var(--mat-sys-#{$mat}, #{$fallback}));
+}
+
+/// A system color mixed with transparency, e.g. `sys-alpha(ring, 50%)`.
+@function sys-alpha($name, $opacity) {
+  @return color-mix(in srgb, #{sys($name)} #{$opacity}, transparent);
+}

@@ -1,0 +1,8 @@
+@use '../tokens/sys';
+
+/// Transitions the given properties with the system duration and easing.
+@mixin transition($properties...) {
+  transition-property: $properties;
+  transition-duration: sys.sys(duration);
+  transition-timing-function: sys.sys(easing);
+}

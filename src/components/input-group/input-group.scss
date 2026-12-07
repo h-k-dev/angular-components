@@ -1,0 +1,219 @@
+@use '../core/tokens/sys';
+@use '../core/style/focus';
+@use '../core/style/motion';
+@use '../core/style/shape';
+@use '../core/style/icon';
+
+// The input and button stylesheets live with `acInput` and `acButton`. This file only lays the
+// group out and adjusts those two for life inside it; every such rule is scoped under
+// `.ac-input-group`, which also makes it win regardless of stylesheet order.
+
+$_padding: sys.space(2.5);
+$_control: ':is(.ac-input, .ac-input-group-control)';
+
+.ac-input-group {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: sys.space(8);
+  align-items: center;
+  gap: sys.space(2);
+  padding-inline: $_padding;
+  border: 1px solid sys.sys(input);
+  @include shape.corner(input-group);
+  box-shadow: sys.sys(shadow-xs);
+  color: sys.sys(foreground);
+  font-size: sys.sys(text-sm);
+  cursor: text;
+  outline: none;
+  @include motion.transition(color, border-color, box-shadow);
+
+  &:has(> textarea) {
+    block-size: auto;
+  }
+
+  // The control gives up its own chrome: the group draws it instead.
+  > #{$_control} {
+    flex: 1;
+    align-self: stretch;
+    box-sizing: border-box;
+    inline-size: auto;
+    min-inline-size: 0;
+    block-size: auto;
+    margin: 0;
+    padding: sys.space(1) 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+
+  > #{$_control},
+  > .ac-input:is(:focus-visible, [aria-invalid='true'], .ng-invalid.ng-touched) {
+    box-shadow: none;
+  }
+
+  > textarea#{$_control} {
+    min-block-size: sys.space(16);
+    padding-block: sys.space(3);
+    resize: none;
+  }
+
+  // A block prefix or suffix turns the group into a column of full-width rows.
+  &:has(> .ac-prefix-block),
+  &:has(> .ac-suffix-block) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    block-size: auto;
+
+    > #{$_control} {
+      flex: none;
+    }
+
+    > input#{$_control} {
+      block-size: sys.space(8);
+    }
+  }
+
+  &:has(> .ac-prefix-block) > input#{$_control} {
+    padding-block-end: sys.space(2);
+  }
+
+  &:has(> .ac-suffix-block) > input#{$_control} {
+    padding-block-start: sys.space(2);
+  }
+
+  &:has(#{$_control}:focus-visible) {
+    @include focus.ring;
+  }
+
+  &:has(#{$_control}[aria-invalid='true']),
+  &:has(#{$_control}.ng-invalid.ng-touched) {
+    @include focus.ring(destructive, 20%);
+  }
+
+  &:has(#{$_control}:disabled) {
+    cursor: not-allowed;
+
+    > .ac-prefix,
+    > .ac-suffix {
+      opacity: 0.5;
+    }
+  }
+}
+
+// Zero specificity: a prefix or suffix is often an `acButton` (or anything else with its own
+// styles), and that element's own stylesheet must win wherever it lands in the document.
+:where(.ac-prefix, .ac-suffix) {
+  display: flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  align-items: center;
+  gap: sys.space(2);
+  color: sys.sys(muted-foreground);
+  font-size: sys.sys(text-sm);
+  font-weight: 500;
+  user-select: none;
+}
+
+// Buttons and keys sit closer to the edge than text and icons do.
+.ac-prefix {
+  order: -1;
+
+  &:not(.ac-prefix-block) {
+    &:is(button, a),
+    &:has(> :is(button, a)) {
+      margin-inline-start: sys.space(-1.8);
+    }
+
+    &:is(kbd),
+    &:has(> kbd) {
+      margin-inline-start: sys.space(-1.4);
+    }
+  }
+}
+
+.ac-suffix {
+  order: 1;
+
+  &:not(.ac-suffix-block) {
+    &:is(button, a),
+    &:has(> :is(button, a)) {
+      margin-inline-end: sys.space(-1.8);
+    }
+
+    &:is(kbd),
+    &:has(> kbd) {
+      margin-inline-end: sys.space(-1.4);
+    }
+  }
+}
+
+.ac-prefix-block {
+  padding-block-start: $_padding;
+
+  .ac-input-group:has(> input) > & {
+    padding-block-start: sys.space(2.5);
+  }
+}
+
+.ac-suffix-block {
+  padding-block-end: $_padding;
+
+  .ac-input-group:has(> input) > & {
+    padding-block-end: sys.space(2.5);
+  }
+}
+
+:where(kbd.ac-prefix, kbd.ac-suffix, .ac-prefix > kbd, .ac-suffix > kbd) {
+  border-radius: sys.sys(radius-sm);
+
+  @supports (corner-shape: squircle) {
+    border-radius: shape.scaled(sys.sys(radius-sm));
+    corner-shape: superellipse(#{sys.sys(corner-shape)});
+  }
+}
+
+.ac-prefix,
+.ac-suffix {
+  @include icon.slot(var(--ac-input-group-icon-size, sys.space(4)));
+}
+
+// `acButton` inside a group: flatter, and the xs size is tuned to the 2.25rem field.
+.ac-input-group {
+  .ac-button {
+    box-shadow: none;
+  }
+
+  // Text inside an `<input>` cannot be trimmed (`text-box` does not apply to form controls), so
+  // the control keeps the font's natural line box. Everything beside it has to sit on that same
+  // baseline, which means a button label gives up its own trimming here: sharing a baseline
+  // with the neighbouring text matters more than being centred within the button.
+  .ac-button-label {
+    text-box: normal;
+  }
+
+  .ac-button-ghost:not(:hover) {
+    color: sys.sys(muted-foreground);
+  }
+
+  .ac-button-size-xs,
+  .ac-button-size-icon-xs {
+    --_ac-button-icon-size: #{sys.space(3.5)};
+    --_ac-button-radius: #{sys.sys(radius-sm)};
+    font-size: sys.sys(text-sm);
+  }
+
+  .ac-button-size-xs {
+    padding-inline: sys.space(2);
+  }
+
+  .ac-button-size-sm {
+    padding-inline: sys.space(2.5);
+  }
+}

@@ -1,0 +1,9 @@
+/// Trims the font's built-in space above the capitals and below the baseline, so the box is
+/// exactly as tall as the letters and centring it centres the text optically, whatever the
+/// font. Ignored by browsers without `text-box`, which keep the ordinary line box.
+///
+/// Only works on a block container or an inline box: not on a flex or grid container itself,
+/// so text sitting directly in one needs a wrapper to carry this.
+@mixin trim {
+  text-box: trim-both cap alphabetic;
+}

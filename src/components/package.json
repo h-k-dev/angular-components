@@ -1,0 +1,38 @@
+{
+  "name": "@h-k-dev/angular-components",
+  "version": "0.0.0-development",
+  "description": "shadcn/ui components built the Angular way: directives, an Angular Material shaped API, no Tailwind, themable through CSS custom properties.",
+  "author": "h-k-dev",
+  "homepage": "https://github.com/h-k-dev/angular-components#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h-k-dev/angular-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/h-k-dev/angular-components/issues"
+  },
+  "keywords": [
+    "angular",
+    "components",
+    "shadcn",
+    "ui",
+    "directives",
+    "signals",
+    "design-tokens"
+  ],
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.ts",
+    "./button": "./button/index.ts",
+    "./core": "./core/index.ts",
+    "./input": "./input/index.ts",
+    "./input-group": "./input-group/index.ts"
+  }
+}

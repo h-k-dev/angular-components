@@ -1,0 +1,7 @@
+@use '../tokens/sys';
+
+/// shadcn's focus treatment: tinted border plus a soft 3px ring.
+@mixin ring($color: ring, $opacity: 50%) {
+  border-color: sys.sys($color);
+  box-shadow: 0 0 0 3px sys.sys-alpha($color, $opacity);
+}

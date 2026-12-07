@@ -1,0 +1,48 @@
+@use '../core/tokens/sys';
+@use '../core/style/focus';
+@use '../core/style/motion';
+@use '../core/style/shape';
+
+.ac-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: sys.space(8);
+  margin: 0;
+  padding: sys.space(1) sys.space(2.5);
+  border: 1px solid sys.sys(input);
+  @include shape.corner(input);
+  background: transparent;
+  box-shadow: sys.sys(shadow-xs);
+  color: sys.sys(foreground);
+  font: inherit;
+  font-size: sys.sys(text-sm);
+  outline: none;
+  @include motion.transition(color, border-color, box-shadow);
+
+  &::placeholder {
+    color: sys.sys(muted-foreground);
+  }
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  // `aria-invalid` is the explicit contract; the `ng-*` pair covers Angular forms for free.
+  &[aria-invalid='true'],
+  &.ng-invalid.ng-touched {
+    @include focus.ring(destructive, 20%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+textarea.ac-input {
+  block-size: auto;
+  min-block-size: sys.space(16);
+  padding-block: sys.space(2);
+  field-sizing: content;
+}

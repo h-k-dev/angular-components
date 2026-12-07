@@ -1,0 +1,64 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+  width: 24rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+kbd {
+  padding: 0.125rem 0.375rem;
+  background: light-dark(#f5f5f5, #262626);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+// The whole point of the token chain: re-theme a subtree with a few custom properties.
+.themed {
+  --ac-sys-input: #c4b5fd;
+  --ac-sys-ring: #7c3aed;
+  --ac-sys-primary: #7c3aed;
+  --ac-sys-muted-foreground: #7c3aed;
+  --ac-sys-radius: 1.5rem;
+  --ac-sys-spacing: 0.3rem;
+  --ac-sys-duration: 600ms;
+}
+.push {
+  margin-inline-start: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Component knobs beat everything else, whatever sets them.
+.round {
+  --ac-button-corner-shape: 1;
+}
+
+.pill {
+  --ac-button-radius: var(--mat-sys-corner-full, 9999px);
+  --ac-button-corner-shape: 1;
+}

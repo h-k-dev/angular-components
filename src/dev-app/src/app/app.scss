@@ -1,16 +1,19 @@
-$_border: light-dark(#e5e5e5, #262626);
-$_surface: light-dark(#fff, #0a0a0a);
+$_background: var(--mat-sys-background);
+$_surface: var(--mat-sys-surface);
 $_on-surface: var(--ac-sys-foreground, var(--mat-sys-on-surface, light-dark(#0a0a0a, #fafafa)));
 $_on-surface-variant: var(
   --ac-sys-muted-foreground,
   var(--mat-sys-on-surface-variant, light-dark(#737373, #a1a1a1))
 );
+$_gutter: 0.5rem;
+$_radius: 0.75rem;
 $_motion: var(--ac-sys-duration, 150ms) var(--ac-sys-easing, cubic-bezier(0.4, 0, 0.2, 1));
 
 :host {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  min-block-size: 100dvh;
+  // The window itself does not scroll here: the content sheet does, inside its own corners.
+  block-size: 100dvh;
 }
 
 aside {
@@ -21,8 +24,6 @@ aside {
   box-sizing: border-box;
   block-size: 100dvh;
   padding: 0 0.75rem 1rem;
-  border-inline-end: 1px solid $_border;
-  background: $_surface;
 }
 
 // The header band, kept empty for now: the side column and the compact bar reserve the same
@@ -84,8 +85,25 @@ footer {
   }
 }
 
+// The content is a sheet of surface laid on the page's background, with a gutter around it: the
+// side column and the sheet share that one background, so no line is needed between them.
 main {
   min-inline-size: 0;
+  margin: $_gutter;
+  margin-inline-start: 0;
+  border-radius: $_radius;
+  background: $_surface;
+  // The sheet clips; a box inside it scrolls. That box stops short of the rounded corners, so
+  // the scrollbar runs along the straight part of the edge and is never cut by a corner.
+  overflow: hidden;
+  padding-block: calc(#{$_radius} / 2);
+}
+
+.scroller {
+  block-size: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mat-sys-outline-variant) transparent;
 }
 
 // Compact: the side column becomes a drawer under a top bar.
@@ -99,41 +117,70 @@ header {
   box-sizing: border-box;
   block-size: $_header;
   padding-inline: 0.5rem;
-  border-block-end: 1px solid $_border;
   background: $_surface;
 }
 
+// Dims the page behind the drawer and catches the click that dismisses it.
 .scrim {
   position: fixed;
   inset: 0;
   z-index: 2;
   background: rgb(0 0 0 / 50%);
+  animation: scrim-in 220ms ease-out;
+}
 
-  // A blur is only worth it where a GPU paints it (Viewport.gpu).
-  &.blur {
-    background: rgb(0 0 0 / 25%);
-    backdrop-filter: blur(4px);
+@keyframes scrim-in {
+  from {
+    opacity: 0;
   }
 }
 
 :host(.compact) {
   display: block;
+  // Narrow, the scroll is handed back to the window, so the browser's own chrome can collapse
+  // and a tap on the status bar goes to the top.
+  block-size: auto;
 
+  // The sheet takes the whole window: no gutter, square corners.
+  .scroller {
+    block-size: auto;
+    overflow-y: visible;
+  }
+
+  main {
+    overflow: visible;
+    padding-block: 0;
+    min-block-size: calc(100dvh - #{$_header});
+    margin: 0;
+    border-radius: 0;
+  }
+
+  // A panel over the page, flush with the window's edges and square. No line around it: soft
+  // shadows alone lift it.
+  // Closed, it rests a little further out than its own width, so no shadow leaks into view.
   aside {
     position: fixed;
     inset-block: 0;
     inset-inline-start: 0;
     z-index: 3;
-    inline-size: min(17rem, 85vw);
-    translate: -100%;
-    transition: translate $_motion;
+    inline-size: min(20.625rem, 88vw);
+    background: var(--mat-sys-surface-container-low);
+    box-shadow:
+      0 9px 48px rgb(0 0 0 / 8%),
+      0 6px 24px rgb(0 0 0 / 10%),
+      0 1px 1px rgb(0 0 0 / 4%);
+    translate: calc(-100% - 1rem);
+    // Leaving is quick and plain; arriving decelerates over a long tail, like a sheet coming to
+    // rest, which is what reads as smooth.
+    transition: translate 220ms cubic-bezier(0.4, 0, 1, 1);
 
     &:dir(rtl) {
-      translate: 100%;
+      translate: calc(100% + 1rem);
     }
 
     &.open {
       translate: 0;
+      transition: translate 420ms cubic-bezier(0.32, 0.72, 0, 1);
     }
   }
 }
@@ -141,5 +188,9 @@ header {
 @media (prefers-reduced-motion: reduce) {
   :host(.compact) aside {
     transition: none;
+  }
+
+  .scrim {
+    animation: none;
   }
 }

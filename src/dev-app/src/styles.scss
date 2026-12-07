@@ -1,10 +1,34 @@
 :root {
   color-scheme: light dark;
+
+  // The two layers of the page, under Material's names so the library's tokens pick them up
+  // (its `background` falls back to `--mat-sys-surface`). The shell and its side column sit on
+  // the background, a faintly cool grey in light; content sits on the surface, pure white there.
+  --mat-sys-background: light-dark(lch(94.44% 0.5 282), #171717);
+  --mat-sys-surface-container-low: light-dark(lch(97.94% 0.5 282), #1f1f1f);
+  --mat-sys-outline-variant: light-dark(#d4d4d4, #3a3a3a);
+  --mat-sys-surface: light-dark(#fff, oklch(21.34% 0 0));
 }
 
 body {
   margin: 0;
-  background: light-dark(#fff, #0a0a0a);
+  // A neutral page with a low, off-centre warmth, not an even fade: most of the gold pools in
+  // the bottom corner at the end edge, a fainter wash drifts in from the start edge at mid
+  // height, and the top stays the plain background. Fixed, so it belongs to the window.
+  background:
+    radial-gradient(
+        ellipse 75% 50% at 88% 108%,
+        light-dark(lch(90% 34 88 / 55%), lch(64% 42 84 / 22%)),
+        transparent 72%
+      )
+      fixed,
+    radial-gradient(
+        ellipse 45% 60% at -8% 78%,
+        light-dark(lch(92% 24 92 / 40%), lch(66% 34 88 / 12%)),
+        transparent 70%
+      )
+      fixed,
+    var(--mat-sys-background);
   color: light-dark(#0a0a0a, #fafafa);
   font-family:
     system-ui,

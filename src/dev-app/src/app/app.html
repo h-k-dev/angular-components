@@ -1,3 +1,5 @@
+<dev-backdrop />
+
 @if (viewport.compact()) {
   <header [attr.inert]="open() ? '' : null">
     <button
@@ -16,7 +18,7 @@
   </header>
 
   @if (open()) {
-    <div class="scrim" [class.blur]="viewport.gpu()" (click)="close()"></div>
+    <div class="scrim" (click)="close()"></div>
   }
 }
 
@@ -62,5 +64,7 @@
 </aside>
 
 <main [attr.inert]="modal() ? '' : null">
-  <router-outlet />
+  <div class="scroller">
+    <router-outlet />
+  </div>
 </main>

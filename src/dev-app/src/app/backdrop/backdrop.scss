@@ -1,0 +1,23 @@
+// Behind everything, fixed to the window like the page's gradient, and out of the pointer's way.
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--mat-sys-outline-variant);
+  stroke-width: 1;
+}
+
+// Hairlines whatever the window's size: the drawing is scaled to cover it.
+path {
+  vector-effect: non-scaling-stroke;
+}

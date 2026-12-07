@@ -12,12 +12,13 @@ import {
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 import { AcButton } from '@h-k-dev/angular-components/button';
+import { Backdrop } from './backdrop/backdrop';
 import { Viewport } from './core/layout/viewport';
 import { THEME_PREFERENCES, Theme } from './core/theme/theme';
 
 @Component({
   selector: 'dev-root',
-  imports: [AcButton, MatIcon, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [AcButton, Backdrop, MatIcon, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

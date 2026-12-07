@@ -5,7 +5,7 @@ import { map } from 'rxjs';
 
 /** At this width and below the shell drops its side column: the navigation
     becomes a drawer and the demo takes the whole screen. Inclusive. */
-export const COMPACT_MAX_WIDTH = 768;
+export const COMPACT_MAX_WIDTH = 1024;
 
 const COMPACT = `(max-width: ${COMPACT_MAX_WIDTH}px)`;
 const TOUCH = '(hover: none) and (pointer: coarse)';

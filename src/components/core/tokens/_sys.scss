@@ -111,8 +111,10 @@ $_tokens: (
     mat: body-medium-size,
     fallback: 0.875rem,
   ),
+  // The library's own: Material's nearest, elevation level 1, is a raised surface's shadow and
+  // far too heavy under a control's border.
   shadow-xs: (
-    mat: level1,
+    mat: null,
     fallback: 0 1px 2px 0 rgb(0 0 0 / 5%),
   ),
 );

@@ -1,13 +1,44 @@
-:root {
+@use '@angular/material' as mat;
+@use 'styles/fonts/fonts';
+@use 'styles/theme';
+
+// A Material 3 theme for the whole app: every `--mat-sys-*` token, in the app's own colours
+// (styles/_theme.scss). The library reads those tokens, so it is themed by this alone.
+html {
   color-scheme: light dark;
 
-  // The two layers of the page, under Material's names so the library's tokens pick them up
-  // (its `background` falls back to `--mat-sys-surface`). The shell and its side column sit on
-  // the background, a faintly cool grey in light; content sits on the surface, pure white there.
-  --mat-sys-background: light-dark(lch(94.44% 0.5 282), #171717);
-  --mat-sys-surface-container-low: light-dark(lch(97.94% 0.5 282), #1f1f1f);
-  --mat-sys-outline-variant: light-dark(#d4d4d4, #3a3a3a);
-  --mat-sys-surface: light-dark(#fff, oklch(21.34% 0 0));
+  // How text is drawn, set once at the root.
+  // Greyscale antialiasing: thinner, even strokes on macOS, where the default fattens light text
+  // on a dark ground.
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  // Kerning and ligatures everywhere, not only at large sizes.
+  text-rendering: optimizeLegibility;
+  // No faked bold or italic: a weight or style the font lacks falls back to what it has.
+  font-synthesis: none;
+  // A phone turned on its side keeps the sizes that were set.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  @include mat.theme(
+    (
+      color: theme.$palette,
+      typography: (
+        plain-family: fonts.$inter-family,
+        brand-family: fonts.$inter-family,
+        regular-weight: 400,
+        medium-weight: 500,
+        // The heaviest the font file holds.
+        bold-weight: 600,
+      ),
+      density: 0,
+    ),
+    theme.$overrides
+  );
+
+  // The focus ring stays the quiet grey it was: by default the library would take the theme's
+  // primary for it, which here is near black.
+  --ac-sys-ring: light-dark(#a1a1a1, #737373);
 }
 
 body {
@@ -29,11 +60,6 @@ body {
       )
       fixed,
     var(--mat-sys-background);
-  color: light-dark(#0a0a0a, #fafafa);
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  color: var(--mat-sys-on-surface);
+  font-family: var(--mat-sys-body-medium-font);
 }

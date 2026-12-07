@@ -82,6 +82,11 @@ const SYSTEM_BASE_TOKENS: DocsToken[] = [
   base('spacing', '0.25rem', 'The unit every size and padding is a multiple of.'),
   base('radius', '0.625rem', 'The base radius; the sm, md, lg and xl steps are offsets of it.'),
   base('corner-shape', '2', 'Superellipse exponent of the corners: 2 is a squircle, 1 is round.'),
+  base(
+    'shadow-xs',
+    '0 1px 2px 0 rgb(0 0 0 / 5%)',
+    'The faint shadow under fields and outline buttons. Not taken from Material’s elevation.',
+  ),
   base('duration', '150ms', 'Length of state transitions.'),
   base('easing', 'cubic-bezier(0.4, 0, 0.2, 1)', 'Curve of state transitions.'),
 ];

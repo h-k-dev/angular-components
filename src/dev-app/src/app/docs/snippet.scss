@@ -1,4 +1,5 @@
-$_code: var(--ac-sys-accent, var(--mat-sys-surface-container-high, light-dark(#f5f5f5, #262626)));
+// Code sits on its own surface, a shade quieter in light than the hover fill.
+$_code: var(--mat-sys-surface-container, light-dark(#f8f8f8, #262626));
 
 // Unscoped (see the component), so every rule sits under the element's own name.
 dev-snippet {
@@ -9,7 +10,6 @@ dev-snippet {
   background: $_code;
 
   pre {
-    margin: 0;
     padding: 0;
     // Shiki paints its theme's page colour inline; the block keeps its own fill.
     background: none !important;

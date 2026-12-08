@@ -21,7 +21,6 @@ aside {
   inset-block-start: 0;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   block-size: 100dvh;
   padding: 0 0.75rem 1rem;
 }
@@ -44,7 +43,6 @@ nav {
   ul {
     display: grid;
     gap: 0.125rem;
-    margin: 0;
     padding: 0;
     list-style: none;
 
@@ -84,7 +82,6 @@ footer {
   margin-block-start: auto;
 
   select {
-    font: inherit;
     font-size: 0.875rem;
     text-transform: capitalize;
   }
@@ -111,7 +108,8 @@ main {
   // centre their content on the same line.
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: var(--mat-sys-outline-variant) transparent;
+  // Its own tint, not the hairline's: a thumb that faint could not be found.
+  scrollbar-color: color-mix(in srgb, var(--mat-sys-on-surface) 20%, transparent) transparent;
 }
 
 // Compact: the side column becomes a drawer under a top bar.
@@ -122,7 +120,6 @@ header {
   z-index: 1;
   display: flex;
   align-items: center;
-  box-sizing: border-box;
   block-size: $_header;
   padding-inline: 0.5rem;
   background: $_surface;
@@ -159,6 +156,7 @@ header {
     overflow: visible;
     padding-block: 0;
     min-block-size: calc(100dvh - #{$_header});
+    // Not the reset's business: this takes back the gutter the sheet has on a wide screen.
     margin: 0;
     border-radius: 0;
   }

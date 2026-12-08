@@ -11,7 +11,7 @@ import {
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 // App
-import { highlight } from './highlight';
+import { Highlighter } from './highlighter';
 
 /** Each source file is read once, however many panels show it. */
 const SOURCES = new Map<string, Promise<string>>();
@@ -81,6 +81,7 @@ export class Code {
   protected readonly id = `dev-code-${count++}`;
 
   readonly #sanitizer = inject(DomSanitizer);
+  readonly #highlighter = inject(Highlighter);
 
   protected async toggle() {
     this.open.update((open) => !open);
@@ -96,7 +97,10 @@ export class Code {
     const text = (await SOURCES.get(file)) ?? '';
 
     const example = this.example();
-    const html = await highlight(example ? snippet(text, example) : text.trimEnd(), lang);
+    const html = await this.#highlighter.highlight(
+      example ? snippet(text, example) : text.trimEnd(),
+      lang,
+    );
     // Trusted: generated here by Shiki from the app's own source.
     const code = this.#sanitizer.bypassSecurityTrustHtml(html);
     this.html.update((all) => ({ ...all, [file]: code }));

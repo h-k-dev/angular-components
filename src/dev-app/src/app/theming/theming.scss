@@ -1,14 +1,15 @@
+// The prose, code and entry lists every documentation view shares.
+@use '../docs/docs';
 @use '../type';
 
 // The same column as a component's page.
 :host {
-  box-sizing: border-box;
   inline-size: min(45rem, 100%);
   margin-inline: auto;
   padding: 2rem 1.5rem 4rem;
 }
 
 h1 {
-  @include type.level(headline-small);
-  margin: 0 0 2rem;
+  @include type.heading(headline-medium);
+  margin-block-end: 2rem;
 }

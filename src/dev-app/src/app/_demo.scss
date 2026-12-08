@@ -1,18 +1,23 @@
 @use 'type';
 
+// One column that may shrink below its content: a bare `grid` sizes its column to the widest
+// item, and a 24rem field then pushes every section out of a narrow window.
 :host {
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  // Sections stand well apart: each heading opens a new one.
+  gap: 2.5rem;
 }
 
 section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-// A section's sub-header: Material's small title, written as it is typed.
+// A section's header: Material's large title as a heading, written as it is typed.
 h2 {
-  @include type.level(title-small);
-  margin: 0 0 0.75rem;
+  @include type.heading(title-large);
+  margin-block-end: 1rem;
 }
 
 // Each demo sits centred in an outlined box, as in shadcn's docs.
@@ -22,9 +27,9 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  box-sizing: border-box;
   min-block-size: 12rem;
-  padding: 2.5rem;
+  // Less room at the sides in a narrow window, where the demo needs the width itself.
+  padding: 2.5rem clamp(1rem, 6vw, 2.5rem);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 0.75rem;
 
@@ -39,9 +44,17 @@ h2 {
     max-inline-size: 100%;
   }
 
+  // Narrow, each row stacks into a column (below); two of them then stand side by side, so a
+  // size keeps its icon-only twin next to it.
+  @media (width < 40rem) {
+    &:has(> .row + .row) {
+      flex-direction: row;
+      gap: 1rem;
+    }
+  }
+
   // Fields have no width of their own: give them one to be centred at.
   > :is(ac-form-field, [acFormField], dev-subscribe-example, input) {
-    box-sizing: border-box;
     inline-size: min(24rem, 100%);
   }
 }
@@ -73,6 +86,13 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+
+  // Narrow, a row stacks into one centred column, as shadcn's previews do, where wrapping
+  // would leave ragged lines of uneven length.
+  @media (width < 40rem) {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 // Component knobs beat everything else, whatever sets them.

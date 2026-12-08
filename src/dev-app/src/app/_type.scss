@@ -5,6 +5,18 @@
 // defaults, so the page is set the same whether or not a Material theme is loaded; the family
 // is left to the page.
 $_scale: (
+  headline-medium: (
+    400,
+    1.75rem,
+    2.25rem,
+    0,
+  ),
+  title-large: (
+    400,
+    1.375rem,
+    1.75rem,
+    0,
+  ),
   headline-small: (
     400,
     1.5rem,
@@ -50,4 +62,12 @@ $_scale: (
   font-size: var(--mat-sys-#{$name}-size, #{list.nth($fallback, 2)});
   line-height: var(--mat-sys-#{$name}-line-height, #{list.nth($fallback, 3)});
   letter-spacing: var(--mat-sys-#{$name}-tracking, #{list.nth($fallback, 4)});
+}
+
+// A heading: a level of the scale, set heavier and a little tighter than Material writes it, so
+// it stands out from the text it heads. The weight is the theme's bold.
+@mixin heading($name) {
+  @include level($name);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }

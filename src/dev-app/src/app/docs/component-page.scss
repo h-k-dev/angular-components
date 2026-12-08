@@ -12,7 +12,6 @@ $_selected: var(
 
 :host {
   display: block;
-  box-sizing: border-box;
   // 720px with its padding, on every tab: the column never changes width between them.
   inline-size: min(45rem, 100%);
   margin-inline: auto;
@@ -26,8 +25,7 @@ header {
 }
 
 h1 {
-  @include type.level(headline-small);
-  margin: 0;
+  @include type.heading(headline-medium);
 }
 
 // Pills: outlined at rest, filled once selected.
@@ -39,7 +37,6 @@ h1 {
   a {
     display: inline-flex;
     align-items: center;
-    box-sizing: border-box;
     block-size: 1.75rem;
     padding-inline: 0.625rem;
     border: 1px solid var(--mat-sys-outline-variant);

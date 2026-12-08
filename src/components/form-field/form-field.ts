@@ -30,10 +30,10 @@ const BUTTON_CONFIG: AcButtonConfig = { variant: 'ghost', size: 'xs', type: 'but
   host: { class: 'ac-form-field-control' },
 })
 export class AcFormFieldControl {
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   focus(options?: FocusOptions) {
-    this.element.focus(options);
+    this.#element.focus(options);
   }
 }
 
@@ -43,7 +43,7 @@ export class AcFormFieldControl {
  */
 @Component({
   selector: 'ac-form-field, [acFormField]',
-  template: '<ng-content />',
+  templateUrl: './form-field.html',
   styleUrl: './form-field.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +55,7 @@ export class AcFormFieldControl {
   },
 })
 export class AcFormField {
+  // Queries cannot be `#` private: Angular's compiler has to reach them from outside the class.
   private readonly input = contentChild(AcInput);
   private readonly customControl = contentChild(AcFormFieldControl);
 

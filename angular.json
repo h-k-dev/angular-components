@@ -16,7 +16,14 @@
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "src/components/tsconfig.lib.json",
-            "inlineStyleLanguage": "scss"
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "*.scss",
+                "input": "src/components/styles",
+                "output": "styles"
+              }
+            ]
           },
           "configurations": {
             "production": {},
@@ -39,8 +46,7 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss",
-          "skipTests": true
+          "style": "scss"
         },
         "@schematics/angular:class": {
           "skipTests": true
@@ -127,6 +133,13 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "src/dev-app/tsconfig.spec.json",
+            "buildTarget": "dev-app:build:development"
+          }
         }
       }
     }

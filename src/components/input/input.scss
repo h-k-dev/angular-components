@@ -16,7 +16,7 @@
   box-shadow: sys.sys(shadow-xs);
   color: sys.sys(foreground);
   font: inherit;
-  font-size: sys.sys(text-sm);
+  font-size: sys.sys(text-input);
   outline: none;
   @include motion.transition(color, border-color, box-shadow);
 

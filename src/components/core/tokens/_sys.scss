@@ -26,6 +26,8 @@
 $_spacing: var(--ac-sys-spacing, 0.25rem);
 $_radius: var(--ac-sys-radius, 0.625rem);
 
+$_text-sm: var(--ac-sys-text-sm, var(--mat-sys-body-medium-size, 0.875rem));
+
 $_tokens: (
   background: (
     mat: surface,
@@ -110,6 +112,14 @@ $_tokens: (
   text-sm: (
     mat: body-medium-size,
     fallback: 0.875rem,
+  ),
+  // Text a person types into. iOS Safari zooms the page on focusing a control set under 16px and
+  // does not zoom back, so in a narrow window this is 1rem; from 48rem up it is `text-sm`. One
+  // value, no media query: the multiplier makes the middle term jump from far under the minimum
+  // to far over the maximum within a fraction of a pixel, so the size snaps, never slides.
+  text-input: (
+    mat: null,
+    fallback: clamp(#{$_text-sm}, (48rem - 100vw) * 9999, 1rem),
   ),
   // The library's own: Material's nearest, elevation level 1, is a raised surface's shadow and
   // far too heavy under a control's border.

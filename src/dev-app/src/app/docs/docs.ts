@@ -87,6 +87,11 @@ const SYSTEM_BASE_TOKENS: DocsToken[] = [
     '0 1px 2px 0 rgb(0 0 0 / 5%)',
     'The faint shadow under fields and outline buttons. Not taken from Material’s elevation.',
   ),
+  base(
+    'text-input',
+    'clamp(0.875rem, (48rem - 100vw) * 9999, 1rem)',
+    'Text typed into inputs and fields: 1rem in a window under 48rem, so iOS Safari does not zoom on focus, and 0.875rem from there up.',
+  ),
   base('duration', '150ms', 'Length of state transitions.'),
   base('easing', 'cubic-bezier(0.4, 0, 0.2, 1)', 'Curve of state transitions.'),
 ];

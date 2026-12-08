@@ -71,6 +71,7 @@ export class App {
   protected readonly modal = computed(() => this.viewport.compact() && this.open());
 
   readonly #injector = inject(Injector);
+  // Queries cannot be `#` private: Angular's compiler has to reach them from outside the class.
   // Read as the element: on its own, a reference on a component's host is the component.
   private readonly menu = viewChild('menu', { read: ElementRef<HTMLElement> });
   private readonly drawer = viewChild.required<ElementRef<HTMLElement>>('drawer');

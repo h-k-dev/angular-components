@@ -22,4 +22,11 @@ import { AcFormField, AcPrefix, AcSuffix } from '@h-k-dev/angular-components/for
 </ac-form-field>
 ```
 
+An optional global reset (border-box sizing, no default margins, form controls inherit the
+font) is there for the rest of the app; the components do not depend on it:
+
+```scss
+@use '@h-k-dev/angular-components/styles/reset';
+```
+
 Documentation and source: https://github.com/h-k-dev/angular-components

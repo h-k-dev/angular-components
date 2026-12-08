@@ -15,7 +15,7 @@ import { Snippet } from '../docs/snippet';
     Snippet,
   ],
   templateUrl: './theming.html',
-  styleUrls: ['../docs/docs.scss', './theming.scss'],
+  styleUrl: './theming.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Theming {

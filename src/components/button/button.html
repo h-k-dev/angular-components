@@ -1,0 +1,21 @@
+<!-- The first slot lists the icon elements of the common icon sets, so they are laid out apart
+     from the label. `[acButtonIcon]` opts in anything not listed. -->
+<ng-content
+  select="
+    svg:not([acButtonIconEnd]),
+    img:not([acButtonIconEnd]),
+    mat-icon:not([acButtonIconEnd]),
+    ng-icon:not([acButtonIconEnd]),
+    lucide-icon:not([acButtonIconEnd]),
+    .material-icons:not([acButtonIconEnd]),
+    .material-symbols-outlined:not([acButtonIconEnd]),
+    .material-symbols-rounded:not([acButtonIconEnd]),
+    .material-symbols-sharp:not([acButtonIconEnd]),
+    [acButtonIcon]:not([acButtonIconEnd])
+  "
+/>
+<span class="ac-button-label"><ng-content /></span>
+<ng-content select="[acButtonIconEnd]" />
+@if (showProgress()) {
+  <span class="ac-button-progress"><ng-content select="[progressIndicator]" /></span>
+}

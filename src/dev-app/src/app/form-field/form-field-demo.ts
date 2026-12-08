@@ -35,7 +35,7 @@ import { SubscribeExample } from './subscribe-example';
     SubscribeExample,
   ],
   templateUrl: './form-field-demo.html',
-  styleUrl: '../demo.scss',
+  styleUrl: './form-field-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormFieldDemo {

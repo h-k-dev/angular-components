@@ -23,7 +23,7 @@ import { Code } from '../docs/code';
     Code,
   ],
   templateUrl: './button-demo.html',
-  styleUrl: '../demo.scss',
+  styleUrl: './button-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonDemo {

@@ -19,7 +19,7 @@ import { Snippet } from './snippet';
     Snippet,
   ],
   templateUrl: './docs-styling.html',
-  styleUrl: './docs.scss',
+  styleUrl: './docs-styling.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocsStyling {

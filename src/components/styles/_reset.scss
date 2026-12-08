@@ -1,0 +1,38 @@
+// An optional reset for the app, in the spirit of Tailwind's Preflight, which shadcn's own
+// components lean on. The library does not need it: every component sizes itself. It is for the
+// rest of the app, so its stylesheets never have to write `box-sizing: border-box`, `margin: 0`
+// or `font: inherit`.
+//
+//   @use '@h-k-dev/angular-components/styles/reset';
+//
+// Small on purpose, and element selectors only, so anything with a class wins over it, Angular
+// Material's own styles included.
+
+// A width is the box's whole width, padding and border included.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// No element brings space of its own: headings, paragraphs, lists, figures. What stands apart
+// is spaced by what lays it out.
+* {
+  margin: 0;
+}
+
+// Form controls are set in the type around them, not the system's.
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+// A picture never overflows what holds it.
+img,
+picture,
+video,
+canvas {
+  max-inline-size: 100%;
+}

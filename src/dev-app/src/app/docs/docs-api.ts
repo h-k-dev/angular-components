@@ -17,7 +17,7 @@ import { Snippet } from './snippet';
     Snippet,
   ],
   templateUrl: './docs-api.html',
-  styleUrl: './docs.scss',
+  styleUrl: './docs-api.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocsApi {

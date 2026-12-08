@@ -1,0 +1,6 @@
+<!-- Plain until the highlighter has it, so the block is there and sized from the start. -->
+@if (html(); as highlighted) {
+  <div [innerHTML]="highlighted"></div>
+} @else {
+  <pre><code>{{ code() }}</code></pre>
+}

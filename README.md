@@ -14,6 +14,7 @@ src/
     button/              one folder = one entry point (@h-k-dev/angular-components/button)
     input/
     form-field/
+    styles/_reset.scss   optional global reset an app can @use; shipped as Sass
   dev-app/               demo app, compiles the components straight from source
 ```
 
@@ -101,14 +102,29 @@ State is styled from the attribute that announces it, not from a parallel class:
 `[aria-disabled='true']`, `[aria-invalid='true']`, `[aria-busy='true']`. Classes are only used
 for things with no semantic attribute (variant, size, prefix / suffix placement).
 
+### Optional reset
+
+The components need no global reset: each one sets its own `box-sizing`. For the rest of an app
+there is a small one to opt into, in the spirit of the Preflight that shadcn's components rely
+on. It sets `box-sizing: border-box` on everything, removes default margins, makes form controls
+inherit the font and keeps images inside their container:
+
+```scss
+@use '@h-k-dev/angular-components/styles/reset';
+```
+
+Element selectors only, so any class, Angular Material's included, wins over it.
+
 ## Commands
 
-| Command           | What it does                              |
-| ----------------- | ----------------------------------------- |
-| `npm start`       | Serve the dev app                         |
-| `npm run build`   | Build the library into `dist/components`  |
-| `npm test`        | Run the library's unit tests (watch mode) |
-| `npm run test:ci` | Run them once, as CI does                 |
+| Command                | What it does                              |
+| ---------------------- | ----------------------------------------- |
+| `npm start`            | Serve the dev app                         |
+| `npm run build`        | Build the library into `dist/components`  |
+| `npm test`             | Run the library's unit tests (watch mode) |
+| `npm run test:ci`      | Run them once, as CI does                 |
+| `npm run test:dev-app` | Run the dev app's unit tests (watch mode) |
+| `npm run imports`      | Put every file's imports in their blocks  |
 
 ## Releasing
 

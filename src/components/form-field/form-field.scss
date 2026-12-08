@@ -25,7 +25,7 @@ $_control: ':is(.ac-input, .ac-form-field-control)';
   @include shape.corner(form-field);
   box-shadow: sys.sys(shadow-xs);
   color: sys.sys(foreground);
-  font-size: sys.sys(text-sm);
+  font-size: sys.sys(text-input);
   cursor: text;
   outline: none;
   @include motion.transition(color, border-color, box-shadow);
@@ -116,7 +116,8 @@ $_control: ':is(.ac-input, .ac-form-field-control)';
   align-items: center;
   gap: sys.space(2);
   color: sys.sys(muted-foreground);
-  font-size: sys.sys(text-sm);
+  // The size of the text typed beside it, which is larger in a narrow window.
+  font-size: sys.sys(text-input);
   font-weight: 500;
   user-select: none;
 }
@@ -186,8 +187,10 @@ $_control: ':is(.ac-input, .ac-form-field-control)';
 
 // `acButton` inside a group: flatter, and the xs size is tuned to the 2.25rem field.
 .ac-form-field {
+  // Its label is set at the size of the text typed beside it, whatever the button's own size.
   .ac-button {
     box-shadow: none;
+    font-size: sys.sys(text-input);
   }
 
   // Text inside an `<input>` cannot be trimmed (`text-box` does not apply to form controls), so
@@ -206,7 +209,6 @@ $_control: ':is(.ac-input, .ac-form-field-control)';
   .ac-button-size-icon-xs {
     --_ac-button-icon-size: #{sys.space(3.5)};
     --_ac-button-radius: #{sys.sys(radius-sm)};
-    font-size: sys.sys(text-sm);
   }
 
   .ac-button-size-xs {

@@ -10,7 +10,8 @@
     "format:check": "prettier --check .",
     "imports": "node tools/import-blocks.mjs && prettier --write src",
     "imports:check": "node tools/import-blocks.mjs --check",
-    "test:ci": "ng test components --watch=false"
+    "test:dev-app": "ng test dev-app",
+    "test:ci": "ng test components --watch=false && ng test dev-app --watch=false"
   },
   "private": true,
   "packageManager": "npm@11.21.1",

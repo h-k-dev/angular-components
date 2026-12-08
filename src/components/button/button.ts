@@ -44,29 +44,7 @@ export const AC_BUTTON_CONFIG = new InjectionToken<AcButtonConfig>('AC_BUTTON_CO
  */
 @Component({
   selector: 'button[acButton], a[acButton]',
-  // The first slot lists the icon elements of the common icon sets, so they are laid out apart
-  // from the label. `[acButtonIcon]` opts in anything not listed.
-  template: `
-    <ng-content
-      select="
-        svg:not([acButtonIconEnd]),
-        img:not([acButtonIconEnd]),
-        mat-icon:not([acButtonIconEnd]),
-        ng-icon:not([acButtonIconEnd]),
-        lucide-icon:not([acButtonIconEnd]),
-        .material-icons:not([acButtonIconEnd]),
-        .material-symbols-outlined:not([acButtonIconEnd]),
-        .material-symbols-rounded:not([acButtonIconEnd]),
-        .material-symbols-sharp:not([acButtonIconEnd]),
-        [acButtonIcon]:not([acButtonIconEnd])
-      "
-    />
-    <span class="ac-button-label"><ng-content /></span>
-    <ng-content select="[acButtonIconEnd]" />
-    @if (showProgress()) {
-      <span class="ac-button-progress"><ng-content select="[progressIndicator]" /></span>
-    }
-  `,
+  templateUrl: './button.html',
   styleUrl: './button.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -80,12 +58,12 @@ export const AC_BUTTON_CONFIG = new InjectionToken<AcButtonConfig>('AC_BUTTON_CO
   },
 })
 export class AcButton {
-  private readonly config = inject(AC_BUTTON_CONFIG, { optional: true });
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly isAnchor = this.element.tagName === 'A';
+  readonly #config = inject(AC_BUTTON_CONFIG, { optional: true });
+  readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly #isAnchor = this.#element.tagName === 'A';
 
-  readonly variant = input<AcButtonVariant>(this.config?.variant ?? 'default');
-  readonly size = input<AcButtonSize>(this.config?.size ?? 'default');
+  readonly variant = input<AcButtonVariant>(this.#config?.variant ?? 'default');
+  readonly size = input<AcButtonSize>(this.#config?.size ?? 'default');
 
   /** Whether the button is disabled. Works on anchors too, which have no native `disabled`. */
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -114,22 +92,22 @@ export class AcButton {
 
   /** The native attribute: only real buttons have one, and not while staying interactive. */
   protected readonly nativeDisabled = computed(() =>
-    this.disabled() && !this.isAnchor && !this.disabledInteractive() ? '' : null,
+    this.disabled() && !this.#isAnchor && !this.disabledInteractive() ? '' : null,
   );
 
   /** State is announced through ARIA wherever the native attribute is not doing it. */
   protected readonly ariaDisabled = computed(() =>
-    this.disabled() && (this.isAnchor || this.disabledInteractive()) ? 'true' : null,
+    this.disabled() && (this.#isAnchor || this.disabledInteractive()) ? 'true' : null,
   );
 
   /** A disabled anchor leaves the tab order unless it is meant to stay interactive. */
   protected readonly hostTabIndex = computed(() =>
-    this.disabled() && this.isAnchor && !this.disabledInteractive() ? -1 : this.tabIndex(),
+    this.disabled() && this.#isAnchor && !this.disabledInteractive() ? -1 : this.tabIndex(),
   );
 
   constructor() {
-    if (this.config?.type && !this.isAnchor && !this.element.hasAttribute('type')) {
-      this.element.setAttribute('type', this.config.type);
+    if (this.#config?.type && !this.#isAnchor && !this.#element.hasAttribute('type')) {
+      this.#element.setAttribute('type', this.#config.type);
     }
 
     // `aria-disabled` alone does not stop activation, so a disabled button swallows its clicks,
@@ -137,7 +115,10 @@ export class AcButton {
     // clicks the submit button.
     // Registered here, in the capture phase, so it runs before any `(click)` the consumer put
     // on the same element; a host listener would be attached after those and run too late.
-    this.element.addEventListener(
+    // Never removed, and it need not be: the listener lives on the button's own element, so the
+    // two are collected together when the element leaves the page. Only a listener on something
+    // that outlives the button (the document, the window) would have to be taken off.
+    this.#element.addEventListener(
       'click',
       (event) => {
         if (this.disabled() || this.showProgress()) {

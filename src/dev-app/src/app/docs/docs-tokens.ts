@@ -8,7 +8,7 @@ import { DocsTokenGroup } from './docs';
 @Component({
   selector: 'dev-docs-tokens',
   templateUrl: './docs-tokens.html',
-  styleUrl: './docs.scss',
+  styleUrl: './docs-tokens.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocsTokens {

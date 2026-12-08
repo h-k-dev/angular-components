@@ -13,7 +13,7 @@ import { loadStyles } from '@h-k-dev/angular-components/core';
 
 /** Carries the input stylesheet; see `loadStyles`. */
 @Component({
-  template: '',
+  templateUrl: './input.html',
   styleUrl: './input.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +26,7 @@ class AcInputStyles {}
   host: { class: 'ac-input' },
 })
 export class AcInput {
-  private readonly element =
+  readonly #element =
     inject<ElementRef<HTMLInputElement | HTMLTextAreaElement>>(ElementRef).nativeElement;
 
   constructor() {
@@ -34,6 +34,6 @@ export class AcInput {
   }
 
   focus(options?: FocusOptions) {
-    this.element.focus(options);
+    this.#element.focus(options);
   }
 }

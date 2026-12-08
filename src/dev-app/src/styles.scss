@@ -1,4 +1,7 @@
 @use '@angular/material' as mat;
+// The library's optional reset, from its source; an app that installs the package writes
+// `@use '@h-k-dev/angular-components/styles/reset';`.
+@use '../../components/styles/reset';
 @use 'styles/fonts/fonts';
 @use 'styles/theme';
 
@@ -42,7 +45,6 @@ html {
 }
 
 body {
-  margin: 0;
   // A neutral page with a low, off-centre warmth, not an even fade: most of the gold pools in
   // the bottom corner at the end edge, a fainter wash drifts in from the start edge at mid
   // height, and the top stays the plain background. Fixed, so it belongs to the window.

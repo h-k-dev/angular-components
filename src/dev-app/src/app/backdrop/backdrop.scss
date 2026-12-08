@@ -13,7 +13,13 @@ svg {
   inline-size: 100%;
   block-size: 100%;
   fill: none;
-  stroke: var(--mat-sys-outline-variant);
+  // A tint of the text colour. Dark: 15%, the outline colour exactly. Light needs twice that: the
+  // outline there is a pale grey made for white, and vanishes on the page's own grey.
+  // `light-dark()` takes colours only, so it wraps the two mixes and not the percentage.
+  stroke: light-dark(
+    color-mix(in srgb, var(--mat-sys-on-surface) 30%, transparent),
+    color-mix(in srgb, var(--mat-sys-on-surface) 15%, transparent)
+  );
   stroke-width: 1;
 }
 

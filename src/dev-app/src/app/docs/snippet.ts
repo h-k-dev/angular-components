@@ -11,18 +11,12 @@ import {
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 // App
-import { highlight } from './highlight';
+import { Highlighter } from './highlighter';
 
 /** A block of code written in the docs themselves, highlighted like the examples' code. */
 @Component({
   selector: 'dev-snippet',
-  template: `
-    @if (html(); as highlighted) {
-      <div [innerHTML]="highlighted"></div>
-    } @else {
-      <pre><code>{{ code() }}</code></pre>
-    }
-  `,
+  templateUrl: './snippet.html',
   styleUrl: './snippet.scss',
   // The highlighted markup arrives as HTML, outside any scoped style's reach.
   encapsulation: ViewEncapsulation.None,
@@ -37,9 +31,10 @@ export class Snippet {
 
   constructor() {
     const sanitizer = inject(DomSanitizer);
+    const highlighter = inject(Highlighter);
 
     effect(async () => {
-      const html = await highlight(this.code(), this.lang());
+      const html = await highlighter.highlight(this.code(), this.lang());
       // Trusted: generated here by Shiki from the docs' own text.
       this.html.set(sanitizer.bypassSecurityTrustHtml(html));
     });

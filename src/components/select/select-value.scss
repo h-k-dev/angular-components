@@ -1,0 +1,15 @@
+@use '../core/tokens/sys';
+
+// Takes the room the icon leaves, and cuts what does not fit.
+.ac-select-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-select-value-placeholder {
+  color: sys.sys(muted-foreground);
+}

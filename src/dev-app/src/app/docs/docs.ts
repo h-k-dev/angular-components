@@ -92,6 +92,11 @@ const SYSTEM_BASE_TOKENS: DocsToken[] = [
     'clamp(0.875rem, (48rem - 100vw) * 9999, 1rem)',
     'Text typed into inputs and fields: 1rem in a window under 48rem, so iOS Safari does not zoom on focus, and 0.875rem from there up.',
   ),
+  base(
+    'shadow-md',
+    '0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)',
+    'The shadow under what floats above the page: a select’s popup.',
+  ),
   base('duration', '150ms', 'Length of state transitions.'),
   base('easing', 'cubic-bezier(0.4, 0, 0.2, 1)', 'Curve of state transitions.'),
 ];

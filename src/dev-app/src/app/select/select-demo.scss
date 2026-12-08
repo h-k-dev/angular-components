@@ -1,0 +1,7 @@
+// A demo page: sections of previews, shared with the other components' demos.
+@use '../demo';
+
+// A width to be centred at, as the fields have: the value then has room to change.
+.preview > .ac-select {
+  inline-size: min(14rem, 100%);
+}

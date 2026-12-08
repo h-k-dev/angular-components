@@ -10,7 +10,7 @@ describe('ButtonDemo', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
 
-    const variants = [...element.querySelectorAll('section:first-of-type [acButton]')];
+    const variants = [...element.querySelectorAll('section:first-of-type .preview [acButton]')];
     expect(variants.map((button) => button.textContent?.trim())).toEqual([
       'default',
       'secondary',

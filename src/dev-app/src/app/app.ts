@@ -17,6 +17,8 @@ import { MatIcon } from '@angular/material/icon';
 
 // Angular Components
 import { AcButton } from '@h-k-dev/angular-components/button';
+import { AcListbox, AcOption } from '@h-k-dev/angular-components/listbox';
+import { AcSelect, AcSelectPopup, AcSelectValue } from '@h-k-dev/angular-components/select';
 
 // Core
 import { Viewport } from './core/layout/viewport';
@@ -38,6 +40,11 @@ import { Backdrop } from './backdrop/backdrop';
 
     // Angular Components
     AcButton,
+    AcListbox,
+    AcOption,
+    AcSelect,
+    AcSelectPopup,
+    AcSelectValue,
 
     // App
     Backdrop,
@@ -59,6 +66,7 @@ export class App {
   protected readonly pages = [
     { path: 'button', label: 'Button' },
     { path: 'form-field', label: 'Form field' },
+    { path: 'select', label: 'Select' },
   ];
 
   /** What belongs to the whole app rather than to one component. */
@@ -75,6 +83,13 @@ export class App {
   // Read as the element: on its own, a reference on a component's host is the component.
   private readonly menu = viewChild('menu', { read: ElementRef<HTMLElement> });
   private readonly drawer = viewChild.required<ElementRef<HTMLElement>>('drawer');
+  private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
+
+  /** Takes focus to the content, so the next Tab lands on its first control. */
+  protected skip(event: Event) {
+    event.preventDefault();
+    this.content().nativeElement.focus();
+  }
 
   /** Opens the drawer and takes focus into it: to the page being shown, else the first link. */
   protected show() {

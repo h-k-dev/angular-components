@@ -12,6 +12,9 @@ export class Highlighter {
       themes: { light: 'github-light', dark: 'github-dark' },
       // One colour per token as `light-dark()`, so it follows the page's colour scheme.
       defaultColor: 'light-dark()',
+      // Shiki would make every block a tab stop. Left alone, the browser makes one only of code
+      // that really scrolls, which is the only code the keyboard has anything to do with.
+      tabindex: false,
     });
   }
 }

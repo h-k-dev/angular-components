@@ -1,0 +1,43 @@
+@use '../core/tokens/sys';
+@use '../core/style/shape';
+@use '../core/style/icon';
+
+.ac-option {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  align-items: center;
+  gap: sys.space(2);
+  // The end side keeps room for the check, selected or not.
+  padding-block: sys.space(1.5);
+  padding-inline: sys.space(2) sys.space(8);
+  @include shape.corner(option, radius-sm);
+  cursor: default;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+
+  @include icon.slot(var(--ac-option-icon-size, sys.space(4)));
+
+  // One highlight for the keyboard and the pointer alike: wherever either last went.
+  &.ac-option-active {
+    background: sys.sys(accent);
+    color: sys.sys(accent-foreground);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.ac-option-check {
+  position: absolute;
+  inset-inline-end: sys.space(2);
+  visibility: hidden;
+
+  .ac-option[aria-selected='true'] > & {
+    visibility: visible;
+  }
+}

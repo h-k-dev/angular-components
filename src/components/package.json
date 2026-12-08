@@ -34,6 +34,8 @@
     "./core": "./core/index.ts",
     "./input": "./input/index.ts",
     "./form-field": "./form-field/index.ts",
+    "./listbox": "./listbox/index.ts",
+    "./select": "./select/index.ts",
     "./styles/reset": {
       "sass": "./styles/_reset.scss"
     }

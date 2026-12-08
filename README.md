@@ -14,6 +14,8 @@ src/
     button/              one folder = one entry point (@h-k-dev/angular-components/button)
     input/
     form-field/
+    listbox/
+    select/
     styles/_reset.scss   optional global reset an app can @use; shipped as Sass
   dev-app/               demo app, compiles the components straight from source
 ```
@@ -88,6 +90,8 @@ an ordinary rounded corner elsewhere.
 | `--ac-button-press-offset` (1px; `0` turns the press off)   | buttons     |
 | `--ac-input-radius`, `--ac-input-corner-shape`              | inputs      |
 | `--ac-form-field-radius`, `--ac-form-field-corner-shape`    | form fields |
+| `--ac-select-radius`, `--ac-select-popup-radius`            | selects     |
+| `--ac-option-radius`                                        | options     |
 | `--ac-sys-corner-shape` (`2`; set `1` for round everywhere) | everything  |
 
 ### Direction
@@ -204,6 +208,35 @@ A Material spinner takes the button's text colour. Give it the button's icon siz
   icon, a button, or a wrapper holding several things). No wrapper element is needed.
 - Add `block` (`<div acSuffix block>`) for a full-width row above or below the control.
 - `ac-form-field` also works as an attribute (`<div acFormField>`).
+
+## Select
+
+```html
+<button acSelect #select="acSelect">
+  <span acSelectValue placeholder="Pick a fruit"></span>
+</button>
+<div acSelectPopup [select]="select">
+  <div acListbox [(value)]="fruit">
+    <div acOption value="apple">Apple</div>
+    <div acOption value="banana">Banana</div>
+  </div>
+</div>
+```
+
+- The API follows `@angular/aria`: `acSelect` is its `ngCombobox` on a button, `acSelectPopup`
+  its `ngComboboxPopup`, `acListbox` and `acOption` its `ngListbox` and `ngOption`. One option
+  is selected at a time, so `value` is that option's value, not Aria's list.
+- No overlay library: the popup is a native `popover`, placed against the trigger by CSS
+  anchor positioning. A browser without anchor positioning shows it in the middle of the
+  window.
+- Like a native select, the popup opens over the trigger with the selected option where the
+  value was, and appears and goes without a transition. Where the window has no room for that
+  it drops below or above; `[alignItemWithTrigger]="false"` makes it always drop.
+- Picking an option closes the popup. `[(expanded)]` on the trigger reads and sets the state.
+- `acSelectValue` shows the selected label (an option's `label`, or its text). Leave it out to
+  write the trigger's content yourself.
+- `acOptionGroup`, `acOptionGroupLabel` and `acListboxSeparator` structure a long list.
+- `acListbox` also works on its own, outside a select, as a tab stop.
 
 ### Icons
 

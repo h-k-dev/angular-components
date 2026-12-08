@@ -1,0 +1,50 @@
+@use '../core/tokens/sys';
+@use '../core/style/focus';
+@use '../core/style/shape';
+
+.ac-listbox {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0;
+  padding: sys.space(1);
+  color: sys.sys(foreground);
+  font-size: sys.sys(text-sm);
+  list-style: none;
+  outline: none;
+  @include shape.corner(listbox);
+
+  &[aria-orientation='horizontal'] {
+    flex-direction: row;
+  }
+
+  // On its own the list is a tab stop, and shows it. Inside a popup the trigger has the focus.
+  &:focus-visible {
+    box-shadow: 0 0 0 3px sys.sys-alpha(ring, 50%);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.ac-option-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-option-group-label {
+  padding: sys.space(1.5) sys.space(2);
+  color: sys.sys(muted-foreground);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+// From edge to edge of the list, through its padding.
+.ac-listbox-separator {
+  flex: none;
+  block-size: 1px;
+  margin: sys.space(1) sys.space(-1);
+  background: sys.sys(input);
+}

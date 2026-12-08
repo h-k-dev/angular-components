@@ -49,6 +49,10 @@ export const routes: Routes = [
     docs: async () => (await import('./form-field/form-field.docs')).FORM_FIELD_DOCS,
     overview: async () => (await import('./form-field/form-field-demo')).FormFieldDemo,
   }),
+  component('select', 'Select', {
+    docs: async () => (await import('./select/select.docs')).SELECT_DOCS,
+    overview: async () => (await import('./select/select-demo')).SelectDemo,
+  }),
   {
     path: 'theming',
     title: 'Theming',

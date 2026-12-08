@@ -1,0 +1,86 @@
+<section>
+  <h2>Basic</h2>
+  <div class="preview">
+    <button acSelect #basic="acSelect" aria-label="Fruit">
+      <span acSelectValue placeholder="Select a fruit"></span>
+    </button>
+    <div acSelectPopup [select]="basic">
+      <div acListbox [(value)]="fruit">
+        @for (option of fruits; track option) {
+          <div acOption [value]="option">{{ option }}</div>
+        }
+      </div>
+    </div>
+  </div>
+  <dev-code source="select/select-demo.html" example="Basic" />
+</section>
+
+<section>
+  <h2>Groups</h2>
+  <div class="preview">
+    <button acSelect #grouped="acSelect" aria-label="Time zone">
+      <span acSelectValue placeholder="Select a time zone"></span>
+    </button>
+    <div acSelectPopup [select]="grouped">
+      <div acListbox [(value)]="zone">
+        @for (group of zones; track group.label; let last = $last) {
+          <div acOptionGroup>
+            <div acOptionGroupLabel>{{ group.label }}</div>
+            @for (option of group.zones; track option.value) {
+              <div acOption [value]="option.value" [label]="option.label">{{ option.label }}</div>
+            }
+          </div>
+          @if (!last) {
+            <div acListboxSeparator></div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+  <dev-code source="select/select-demo.html" example="Groups" />
+</section>
+
+<section>
+  <h2>Dropped below</h2>
+  <div class="preview">
+    <button acSelect #dropped="acSelect" aria-label="Topping">
+      <span acSelectValue placeholder="Select a topping"></span>
+    </button>
+    <div acSelectPopup [select]="dropped" [alignItemWithTrigger]="false">
+      <div acListbox [(value)]="topping">
+        @for (option of toppings; track option) {
+          <div acOption [value]="option">{{ option }}</div>
+        }
+      </div>
+    </div>
+  </div>
+  <dev-code source="select/select-demo.html" example="Dropped below" />
+</section>
+
+<section>
+  <h2>Sizes and disabled</h2>
+  <div class="preview">
+    <div class="row">
+      <button acSelect #small="acSelect" size="sm" aria-label="Small">
+        <span acSelectValue placeholder="Small"></span>
+      </button>
+      <div acSelectPopup [select]="small">
+        <div acListbox [(value)]="size">
+          <div acOption value="One">One</div>
+          <div acOption value="Two" disabled>Two (disabled)</div>
+          <div acOption value="Three">Three</div>
+        </div>
+      </div>
+
+      <button acSelect #off="acSelect" disabled aria-label="Disabled">
+        <span acSelectValue placeholder="Disabled"></span>
+      </button>
+      <div acSelectPopup [select]="off">
+        <div acListbox>
+          <div acOption value="One">One</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dev-code source="select/select-demo.html" example="Sizes and disabled" />
+</section>

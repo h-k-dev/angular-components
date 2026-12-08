@@ -1,8 +1,12 @@
 <button
+  acButton
+  variant="ghost"
+  size="sm"
   type="button"
   class="dev-code-toggle"
   [attr.aria-expanded]="open()"
   [attr.aria-controls]="id"
+  [attr.aria-label]="label()"
   (click)="toggle()"
 >
   {{ open() ? 'Hide code' : 'View code' }}
@@ -13,7 +17,14 @@
   @if (tabs().length > 1) {
     <div class="dev-code-files" role="group" aria-label="File">
       @for (tab of tabs(); track tab.file) {
-        <button type="button" [attr.aria-pressed]="$index === active()" (click)="show($index)">
+        <button
+          acButton
+          variant="ghost"
+          size="xs"
+          type="button"
+          [attr.aria-pressed]="$index === active()"
+          (click)="show($index)"
+        >
           {{ tab.label }}
         </button>
       }

@@ -144,8 +144,9 @@
     color: sys.sys(accent-foreground);
   }
 
-  // A trigger keeps its hover look while the popup it controls is open.
-  &[aria-expanded='true'] {
+  // A trigger keeps its hover look while the popup it controls is open. A plain disclosure button
+  // (aria-expanded without aria-haspopup) does not: nothing covers it, so it has no open state.
+  &[aria-haspopup][aria-expanded='true'] {
     background: sys.sys(accent);
     color: sys.sys(accent-foreground);
   }

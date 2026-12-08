@@ -1,3 +1,4 @@
+@use '../../../../components/core/style/scrollbar';
 @use '../type';
 
 $_line: var(--mat-sys-outline-variant);
@@ -20,28 +21,13 @@ dev-code {
   border-end-end-radius: 0.75rem;
   overflow: hidden;
 
+  // The library's ghost button, in the box's bottom corner at the end edge. The margin all
+  // round leaves room for its focus ring, which the box would otherwise clip.
   .dev-code-toggle {
-    @include type.level(label-medium);
-    // A quiet text button in the box's bottom corner at the end edge.
-    display: block;
-    margin-block-end: 0.5rem;
-    margin-inline: auto 0.5rem;
-    padding: 0.25rem 0.5rem;
-    border: 0;
-    border-radius: 0.375rem;
-    background: none;
-    color: $_on-surface-variant;
-    cursor: pointer;
-    transition: color 150ms;
-
-    &:hover,
-    &[aria-expanded='true'] {
-      color: $_on-surface;
-    }
-  }
-
-  button:focus-visible {
-    outline: 2px solid $_on-surface;
+    display: flex;
+    inline-size: fit-content;
+    margin-block: 0.375rem;
+    margin-inline: auto 0.375rem;
   }
 
   // The code lies on the same fill as the code blocks of the other tabs.
@@ -56,35 +42,32 @@ dev-code {
     }
   }
 
-  // The files of an example that has several: plain text buttons, the shown one in on-surface.
+  // The files of an example that has several: ghost buttons, the shown one in on-surface.
   .dev-code-files {
     display: flex;
     gap: 0.25rem;
     padding: 0.5rem 0.5rem 0;
 
-    button {
-      @include type.level(label-medium);
-      padding: 0.25rem 0.5rem;
-      border: 0;
-      border-radius: 0.375rem;
-      background: none;
+    button:not([aria-pressed='true'], :hover) {
       color: $_on-surface-variant;
-      cursor: pointer;
-      transition: color 150ms;
-
-      &:hover,
-      &[aria-pressed='true'] {
-        color: $_on-surface;
-      }
     }
   }
 
   .dev-code-scroll {
     max-block-size: 24rem;
     overflow: auto;
-    scrollbar-width: thin;
-    // Its own tint, not the hairline's: a thumb that faint could not be found.
-    scrollbar-color: color-mix(in srgb, var(--mat-sys-on-surface) 20%, transparent) transparent;
+    overscroll-behavior-x: contain;
+    @include scrollbar.floating($color: $_on-surface);
+    // The box's own bottom corners, so the outline below follows them.
+    border-end-start-radius: calc(0.75rem - 1px);
+    border-end-end-radius: calc(0.75rem - 1px);
+
+    // Code too long for the box is a tab stop, so the keyboard can scroll it. The outline goes
+    // on the inside: outside, the box around this one would clip it.
+    &:focus-visible {
+      outline: 2px solid $_on-surface;
+      outline-offset: -2px;
+    }
 
     pre {
       inline-size: max-content;

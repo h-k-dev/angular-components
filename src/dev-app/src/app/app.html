@@ -1,3 +1,7 @@
+<!-- The first stop of the page: past the navigation, straight to what the page is about. A
+     handler and not a fragment link, since the fragment is where the router keeps the route. -->
+<a class="skip" href="" (click)="skip($event)">Skip to content</a>
+
 <dev-backdrop />
 
 @if (viewport.compact()) {
@@ -68,17 +72,20 @@
   </nav>
 
   <footer>
-    <select aria-label="Theme" (change)="theme.choose($any($event.target).value)">
-      @for (preference of preferences; track preference) {
-        <option [value]="preference" [selected]="preference === theme.preference()">
-          {{ preference }}
-        </option>
-      }
-    </select>
+    <button acSelect #themes="acSelect" size="sm" aria-label="Theme">
+      <span acSelectValue></span>
+    </button>
+    <div acSelectPopup [select]="themes">
+      <div acListbox [value]="theme.preference()" (valueChange)="$event && theme.choose($event)">
+        @for (preference of preferences; track preference) {
+          <div acOption [value]="preference">{{ preference }}</div>
+        }
+      </div>
+    </div>
   </footer>
 </aside>
 
-<main [attr.inert]="modal() ? '' : null">
+<main #content tabindex="-1" [attr.inert]="modal() ? '' : null">
   <div class="scroller">
     <router-outlet />
   </div>

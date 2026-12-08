@@ -10,6 +10,9 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
+// Angular Components
+import { AcButton } from '@h-k-dev/angular-components/button';
+
 // App
 import { Highlighter } from './highlighter';
 
@@ -52,6 +55,10 @@ function snippet(template: string, example: string) {
  */
 @Component({
   selector: 'dev-code',
+  imports: [
+    // Angular Components
+    AcButton,
+  ],
   templateUrl: './code.html',
   styleUrl: './code.scss',
   // The highlighted markup arrives as HTML, outside any scoped style's reach.
@@ -65,6 +72,8 @@ export class Code {
   readonly example = input<string>();
   /** Whole files to show instead, relative to the app folder. */
   readonly files = input<string[]>();
+  /** What the example is called, where {@link example} does not say: with {@link files}. */
+  readonly title = input<string>();
 
   protected readonly tabs = computed(() =>
     (this.files() ?? [this.source() ?? '']).map((file) => ({
@@ -74,6 +83,17 @@ export class Code {
   );
 
   protected readonly open = signal(false);
+
+  /**
+   * Which example the button is for, for whoever hears the buttons out of context: a page has
+   * one per example, all reading the same. Begins with the words on the button, so asking for
+   * it by what it shows still finds it.
+   */
+  protected readonly label = computed(() => {
+    const example = this.title() ?? this.example();
+
+    return example ? `${this.open() ? 'Hide code' : 'View code'}: ${example}` : null;
+  });
   /** The file being shown, of {@link tabs}. */
   protected readonly active = signal(0);
   /** Highlighted code by file, filled in as each is first shown. */

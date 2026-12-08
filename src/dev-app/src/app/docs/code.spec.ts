@@ -22,4 +22,14 @@ describe('Code', () => {
     const files = [...element.querySelectorAll('.dev-code-files button')];
     expect(files.map((file) => file.textContent?.trim())).toEqual(['HTML', 'TypeScript']);
   });
+
+  it('names its button after the example, starting with the words it shows', async () => {
+    const fixture = TestBed.createComponent(Code);
+    fixture.componentRef.setInput('source', 'button/button-demo.html');
+    fixture.componentRef.setInput('example', 'Variants');
+    await fixture.whenStable();
+    const toggle = fixture.nativeElement.querySelector('.dev-code-toggle')!;
+
+    expect(toggle.getAttribute('aria-label')).toBe('View code: Variants');
+  });
 });

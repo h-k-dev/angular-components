@@ -39,9 +39,10 @@ html {
     theme.$overrides
   );
 
-  // The focus ring stays the quiet grey it was: by default the library would take the theme's
-  // primary for it, which here is near black.
-  --ac-sys-ring: light-dark(#a1a1a1, #737373);
+  // The focus ring is a grey, not the theme's primary the library would take by default, which
+  // here is near black. Dark enough in light and light enough in dark that the focused border
+  // stands 3:1 against the surface, the least a focus indicator may (WCAG 1.4.11).
+  --ac-sys-ring: light-dark(#737373, #a1a1a1);
 }
 
 body {

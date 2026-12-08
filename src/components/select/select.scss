@@ -1,0 +1,113 @@
+@use '../core/tokens/sys';
+@use '../core/style/focus';
+@use '../core/style/motion';
+@use '../core/style/shape';
+@use '../core/style/icon';
+@use '../core/style/scrollbar';
+
+.ac-select {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: sys.space(2);
+  block-size: sys.space(8);
+  margin: 0;
+  padding: 0 sys.space(2.5);
+  border: 1px solid sys.sys(input);
+  @include shape.corner(select);
+  background: transparent;
+  box-shadow: sys.sys(shadow-xs);
+  color: sys.sys(foreground);
+  font: inherit;
+  font-size: sys.sys(text-sm);
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+  @include motion.transition(color, border-color, box-shadow);
+
+  @include icon.slot(var(--ac-select-icon-size, sys.space(4)));
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  &[aria-invalid='true'],
+  &.ng-invalid.ng-touched {
+    @include focus.ring(destructive, 20%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.ac-select-size-sm {
+  block-size: sys.space(7);
+}
+
+.ac-select-icon {
+  color: sys.sys(muted-foreground);
+}
+
+$_gap: sys.space(1);
+$_max-block-size: var(--ac-select-popup-max-block-size, 24rem);
+
+/// Beside the trigger on the given side, start edges together, at least as wide.
+@mixin _dropped($side) {
+  inset: auto;
+  margin-block: $_gap;
+  position-area: $side span-inline-end;
+  min-inline-size: anchor-size(inline);
+  max-block-size: $_max-block-size;
+}
+
+.ac-select-popup {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid sys.sys(input);
+  @include shape.corner(select-popup);
+  background: sys.sys(background);
+  box-shadow: sys.sys(shadow-md);
+  color: sys.sys(foreground);
+  overflow-y: auto;
+  // The end of the list is the end: the page behind does not take over the scrolling.
+  overscroll-behavior: contain;
+  // Held off the popup's rounded corners.
+  @include scrollbar.floating($track-margin: sys.space(1));
+
+  // Placed by the browser against the trigger. A browser without anchor positioning keeps a
+  // popover's own place, the middle of the window.
+  @supports (anchor-name: --a) {
+    inset: auto;
+    min-inline-size: anchor-size(inline);
+
+    // Dropped below the trigger, or above where there is more room. On either side it is never
+    // taller than the room there: the list scrolls. (A percentage is of that room.)
+    &:not(.ac-select-popup-aligned) {
+      @include _dropped(block-end);
+      max-block-size: min(#{$_max-block-size}, 100% - 2 * #{$_gap});
+      position-try-fallbacks: flip-block;
+      position-try-order: most-block-size;
+    }
+
+    // Laid over the trigger as a native select's list is: moved up and towards the start by
+    // the distances the popup measured, so the selected option lies where the trigger's value
+    // was, and widened by as much on both sides. The popup takes this class only where the
+    // window has room for it; the browser's own fallbacks cannot tell, since a popup moved up
+    // past the window's edge does not count as overflowing.
+    &.ac-select-popup-aligned {
+      $shift-block: var(--_ac-select-popup-shift-block, 0px);
+      $shift-inline: var(--_ac-select-popup-shift-inline, 0px);
+
+      inset-block-start: calc(anchor(start) - #{$shift-block});
+      inset-inline-start: calc(anchor(start) - #{$shift-inline});
+      min-inline-size: calc(anchor-size(inline) + 2 * #{$shift-inline});
+      max-block-size: $_max-block-size;
+    }
+  }
+
+  // No way in or out: it is there or it is not, as a native select's list is.
+}
